@@ -11,7 +11,7 @@ meta_data:
 
 social_media_accounts: []
 
-aalert_banner:
+alert_banner:
   is_active: true
   alert_type: warning
   home_page_only: false
