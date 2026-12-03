@@ -11,11 +11,11 @@ meta_data:
 
 social_media_accounts: []
 
-alert_banner:
-  is_active: false
-  alert_type: info
+aalert_banner:
+  is_active: true
+  alert_type: warning
   home_page_only: false
-  markdown:
+  markdown: "**Preview:** This site is under development and pending West Virginia University approval. Some content is placeholder."
 
 masthead:
   parent_org: Mechanical, Materials and Aerospace Engineering
