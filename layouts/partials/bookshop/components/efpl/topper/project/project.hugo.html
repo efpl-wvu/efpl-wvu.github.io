@@ -1,0 +1,20 @@
+{{/*
+  EFPL project topper: full-width project image with the title on top.
+  The image, summary and regime come from data/projects.yml (matched by `slug`).
+*/}}
+{{ $t := .topper }}
+{{ $p := dict }}
+{{ range site.Data.projects }}{{ if eq .slug $t.slug }}{{ $p = . }}{{ end }}{{ end }}
+{{ $src := $t.background_image | default $p.image }}
+{{ with resources.Get $src }}{{ if ne .MediaType.SubType "svg" }}{{ $src = (.Fill "1920x800 Center webp q80").RelPermalink }}{{ end }}{{ end }}
+{{ $regime := $p.regime | default "compressible" }}
+
+<header class="efpl-project-top position-relative overflow-hidden text-white">
+  <img class="efpl-project-top__img" src="{{ $src }}" alt="{{ $t.alt_text | default $p.alt }}" decoding="async">
+  <div class="efpl-hero__shade" aria-hidden="true"></div>
+  <div class="container position-relative efpl-project-top__content">
+    <a class="efpl-tile__chip efpl-tile__chip--{{ $regime }} text-decoration-none" href="{{ printf "/research/%s-flows/" $regime | relURL }}">{{ if eq $regime "compressible" }}Compressible flow{{ else }}Incompressible flow{{ end }}</a>
+    <h1 class="efpl-hero__title wvu-shout mt-3 mb-3">{{ $t.heading | default $p.title }}</h1>
+    {{ with ($t.subheading | default $p.summary) }}<p class="fs-4 mb-0 efpl-hero__sub">{{ . }}</p>{{ end }}
+  </div>
+</header>

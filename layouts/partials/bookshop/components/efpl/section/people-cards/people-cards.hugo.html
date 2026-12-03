@@ -1,0 +1,43 @@
+{{/*
+  EFPL people cards: a grid of portrait cards for lab members.
+  Built only from WVU Design System / Bootstrap classes so it matches the theme.
+
+  Fields per person (in the page front matter):
+    name      (required)  e.g. "Jane Doe"
+    role      e.g. "Ph.D. Student, Aerospace Engineering"
+    research  short description of the project (markdown allowed)
+    image     e.g. /uploads/people/jane-doe.jpg  (portrait, 3:4 works best)
+    email     optional
+    url       optional link (Google Scholar, LinkedIn, personal page)
+*/}}
+{{ $hasHeading := .heading }}
+<div class="row gx-lg-5 justify-content-center mb-n5">
+  {{ range .people }}
+    {{ $name := .name }}
+    {{ $src := .image | default "/uploads/headshot-placeholder.jpg" }}
+    {{- if not site.Params.env_bookshop_live -}}
+      {{ $img := resources.Get $src }}
+      {{ if and $img (ne $img.MediaType.SubType "svg") }}
+        {{ $src = ($img.Fill "600x800 Center webp").RelPermalink }}
+      {{ end }}
+    {{- end -}}
+    <div class="col-sm-12 col-lg-8 col-xl-6 mb-5">
+      <div class="h-100 wvu-b-subtle wvu-b-border wvu-b-shadow">
+        <div class="ratio ratio-3x4">
+          <img loading="lazy" class="object-fit-cover" src="{{ $src }}" alt="Portrait of {{ .name }}" />
+        </div>
+        <div class="p-4">
+          {{ if $hasHeading }}
+            <h3 class="h4 wvu-b-display-heading wvu-b-accent-text mb-1">{{ .name }}</h3>
+          {{ else }}
+            <h2 class="h4 wvu-b-display-heading wvu-b-accent-text mb-1">{{ .name }}</h2>
+          {{ end }}
+          {{ with .role }}<p class="small fw-bold mb-2">{{ . }}</p>{{ end }}
+          {{ with .research }}<div class="small mb-2">{{ . | markdownify }}</div>{{ end }}
+          {{ with .email }}<p class="small mb-1"><span class="fa-solid fa-envelope" aria-hidden="true"></span> <a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
+          {{ with .url }}<p class="small mb-0"><span class="fa-solid fa-link" aria-hidden="true"></span> <a href="{{ . }}">Profile<span class="visually-hidden"> of {{ $name }}</span></a></p>{{ end }}
+        </div>
+      </div>
+    </div>
+  {{ end }}
+</div>

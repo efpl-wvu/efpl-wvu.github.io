@@ -1,0 +1,12 @@
+{{/* EFPL statement: one large centered sentence with optional buttons. */}}
+<div class="row justify-content-center text-center">
+  <div class="col-xl-18 col-xxl-16">
+    {{ with .kicker }}<p class="efpl-kicker mb-3">{{ . }}</p>{{ end }}
+    {{ if .heading }}<h2 class="efpl-statement">{{ .text | markdownify }}</h2>{{ else }}<p class="efpl-statement">{{ .text | markdownify }}</p>{{ end }}
+    {{ with .ctas }}
+      <div class="d-flex flex-wrap gap-2 justify-content-center mt-4">
+        {{ range . }}<a class="btn wvu-b-btn" href="{{ .url }}">{{ .text }}{{ with .icon }} <span class="fa-solid fa-{{ . }}" aria-hidden="true"></span>{{ end }}</a>{{ end }}
+      </div>
+    {{ end }}
+  </div>
+</div>

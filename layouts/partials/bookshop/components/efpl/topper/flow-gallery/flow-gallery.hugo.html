@@ -1,0 +1,98 @@
+{{/*
+  EFPL "flow gallery": full-screen rotating banner for the home page.
+
+  Accessibility (WCAG 2.1 AA / WAI-ARIA carousel pattern):
+  - visible Pause/Play button, first in the control order (WCAG 2.2.2)
+  - rotation stops while the pointer is over it, and stops for good once
+    keyboard focus enters it (the visitor restarts it with Play)
+  - starts paused, without fades, when the visitor's device asks for reduced motion
+  - each slide is labelled "n of N"; hidden slides are removed from the
+    accessibility tree; caption changes are announced only when paused
+  - works without JavaScript: the first slide simply stays in place
+
+  Front matter (under topper:):
+    heading, subheading, ctas[], interval (seconds, default 7)
+    slides[]: image, alt_text, caption, link_text, link_url,
+              video (optional .mp4 in assets/uploads, silent loop), video_description
+*/}}
+{{ $t := .topper }}
+{{ $slides := $t.slides }}
+{{ $count := len $slides }}
+{{ $interval := $t.interval | default 7 }}
+
+<section class="efpl-hero position-relative overflow-hidden text-white" aria-roledescription="carousel" aria-label="Flow gallery" data-efpl-gallery data-interval="{{ $interval }}">
+
+  <div class="efpl-hero__slides" id="efpl-hero-slides" aria-live="off">
+    {{ range $i, $s := $slides }}
+      {{ $src := $s.image }}
+      {{ $img := resources.Get $s.image }}
+      {{ if and $img (ne $img.MediaType.SubType "svg") }}
+        {{ $src = ($img.Fill "1920x1080 Center webp q82").RelPermalink }}
+      {{ end }}
+      <div class="efpl-hero__slide{{ if eq $i 0 }} is-active{{ end }}" role="group" aria-roledescription="slide" aria-label="{{ add $i 1 }} of {{ $count }}"{{ if ne $i 0 }} aria-hidden="true"{{ end }} data-caption="{{ $s.caption }}" data-link-text="{{ $s.link_text }}" data-link-url="{{ $s.link_url }}">
+        {{ if $s.video }}
+          <video class="efpl-hero__media" muted loop playsinline preload="metadata" poster="{{ $src }}" aria-label="{{ $s.video_description | default $s.alt_text }}">
+            <source src="{{ $s.video | relURL }}" type="video/mp4">
+          </video>
+        {{ else }}
+          <img class="efpl-hero__media" src="{{ $src }}" alt="{{ $s.alt_text }}"{{ if ne $i 0 }} loading="lazy"{{ end }} decoding="async">
+        {{ end }}
+      </div>
+    {{ end }}
+  </div>
+
+  <div class="efpl-hero__shade" aria-hidden="true"></div>
+
+  <div class="container position-relative efpl-hero__content">
+    <div class="row">
+      <div class="col-lg-16 col-xl-13">
+        <p class="efpl-hero__kicker wvu-text-letter-spacing-lg text-uppercase small mb-3">West Virginia University</p>
+        <h1 class="efpl-hero__title wvu-shout mb-3">{{ $t.heading | default site.Title }}</h1>
+        {{ with $t.subheading }}<p class="efpl-hero__sub fs-4 mb-4">{{ . }}</p>{{ end }}
+        {{ with $t.ctas }}
+          <div class="d-flex flex-wrap gap-2">
+            {{ range $k, $c := . }}
+              <a class="btn {{ if eq $k 0 }}btn-wvu-gold{{ else }}btn-outline-light{{ end }} btn-lg" href="{{ $c.url }}">{{ $c.text }}{{ with $c.icon }} <span class="fa-solid fa-{{ . }}" aria-hidden="true"></span>{{ end }}</a>
+            {{ end }}
+          </div>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+
+  <div class="efpl-hero__bar">
+    <div class="container d-flex flex-wrap align-items-center gap-3">
+      {{ if gt $count 1 }}
+        <div class="efpl-hero__controls d-flex align-items-center gap-2">
+          <button type="button" class="efpl-hero__btn" data-efpl-toggle aria-controls="efpl-hero-slides">
+            <svg class="efpl-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-efpl-toggle-icon><path data-pause d="M4 2h3v12H4zM9 2h3v12H9z"/><path data-play d="M4 2l10 6-10 6z" style="display:none"/></svg>
+            <span data-efpl-toggle-label>Pause slideshow</span>
+          </button>
+          <button type="button" class="efpl-hero__btn efpl-hero__btn--icon" data-efpl-prev aria-controls="efpl-hero-slides">
+            <svg class="efpl-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10.5 2 4.5 8l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="visually-hidden">Previous image</span>
+          </button>
+          <button type="button" class="efpl-hero__btn efpl-hero__btn--icon" data-efpl-next aria-controls="efpl-hero-slides">
+            <svg class="efpl-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m5.5 2 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="visually-hidden">Next image</span>
+          </button>
+          <ul class="efpl-hero__dots list-unstyled d-flex gap-1 mb-0 ms-1">
+            {{ range $i, $s := $slides }}
+              <li><button type="button" class="efpl-hero__dot" data-efpl-dot="{{ $i }}" aria-controls="efpl-hero-slides"{{ if eq $i 0 }} aria-current="true"{{ end }}><span class="visually-hidden">Show image {{ add $i 1 }}: {{ $s.caption }}</span></button></li>
+            {{ end }}
+          </ul>
+        </div>
+      {{ end }}
+      {{ with index $slides 0 }}
+        <p class="efpl-hero__caption small mb-0 ms-lg-auto" data-efpl-caption>
+          <span data-efpl-caption-text>{{ .caption }}</span>
+          <a class="efpl-hero__caption-link{{ if not .link_url }} d-none{{ end }}" href="{{ .link_url }}" data-efpl-caption-link>{{ .link_text | default "View paper" }} <span aria-hidden="true">→</span></a>
+        </p>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{ with resources.Get "js/efpl-flow-gallery.js" }}
+  {{ with . | js.Build (dict "minify" hugo.IsProduction) | fingerprint }}
+    <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{ end }}
+{{ end }}

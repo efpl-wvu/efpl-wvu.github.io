@@ -1,0 +1,20 @@
+{{/*
+  EFPL course cards. Each course: code, title, terms, level, description, status (taught | upcoming).
+  Course materials stay in eCampus; this page only describes the courses.
+*/}}
+{{ $hasHeading := .heading }}
+<ul class="row g-4 list-unstyled mb-0">
+  {{ range .courses }}
+    <li class="col-md-12 col-xl-8">
+      <article class="efpl-course h-100">
+        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+          <span class="efpl-course__code">{{ .code }}</span>
+          <span class="efpl-tile__chip {{ if eq .status "upcoming" }}efpl-tile__chip--upcoming{{ else }}efpl-tile__chip--taught{{ end }}">{{ if eq .status "upcoming" }}Upcoming{{ else }}Taught{{ end }}</span>
+        </div>
+        {{ if $hasHeading }}<h3 class="h4 mb-2">{{ .title }}</h3>{{ else }}<h2 class="h4 mb-2">{{ .title }}</h2>{{ end }}
+        <p class="small fw-bold mb-2">{{ .level }}{{ with .terms }} · {{ . }}{{ end }}</p>
+        {{ with .description }}<p class="mb-0">{{ . | markdownify }}</p>{{ end }}
+      </article>
+    </li>
+  {{ end }}
+</ul>

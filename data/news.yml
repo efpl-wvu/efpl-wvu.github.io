@@ -1,0 +1,23 @@
+# LAB NEWS: newest first.
+# The home page shows the first three items; the News page shows all of them.
+# date: YYYY-MM-DD.  link and image are optional.
+
+- date: 2026-11-24
+  title: Vortex ring–free surface paper published
+  text: Our paper on vortex rings interacting with a free surface was published in [journal name].
+  link: "[link to the paper]"
+
+- date: 2026-11-23
+  title: Three talks at APS DFD 2026
+  text: >-
+    Lab members presented at the APS Division of Fluid Dynamics meeting in
+    Orlando on swirl-induced oscillations in supersonic jets, vortex ring–free
+    surface interaction, and superhydrophobic cylinder wakes.
+  link:
+
+- date: 2026-11-06
+  title: Seminar at the University of Toledo
+  text: >-
+    [PI name] gave a graduate seminar on free-surface flows and supersonic
+    impinging, sweeping and swirling jets.
+  link:

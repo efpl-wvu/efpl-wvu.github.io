@@ -1,0 +1,84 @@
+{{/*
+  EFPL project story (Sareen-style project page body).
+  Fields: key_result, story (markdown), methods[], team[], figures[] {image, alt_text, caption},
+          videos[] {title, youtube_id | mp4, poster, description}, references[] {citation, url}, slug
+*/}}
+{{ $slug := .slug }}
+
+{{ with .key_result }}
+  <div class="efpl-key mb-5">
+    <span class="efpl-kicker d-block mb-2">Key result</span>
+    <p class="efpl-key__text mb-0">{{ . | markdownify }}</p>
+  </div>
+{{ end }}
+
+<div class="row gx-xl-6 gy-5">
+  <div class="col-lg-15 efpl-prose">
+    {{ .story | markdownify }}
+  </div>
+  <aside class="col-lg-9" aria-label="Project at a glance">
+    <div class="efpl-glance">
+      {{ with .methods }}
+        <h2 class="efpl-kicker">Methods</h2>
+        <ul class="efpl-tags list-unstyled d-flex flex-wrap gap-2 mb-4">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+      {{ end }}
+      {{ with .facilities }}
+        <h2 class="efpl-kicker">Facility</h2>
+        <p class="mb-4">{{ . | markdownify }}</p>
+      {{ end }}
+      {{ with .team }}
+        <h2 class="efpl-kicker">Team</h2>
+        <ul class="list-unstyled mb-0">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+      {{ end }}
+    </div>
+  </aside>
+</div>
+
+{{ with .figures }}
+  <h2 class="efpl-section-title mt-6">Figures</h2>
+  <ul class="row g-3 list-unstyled efpl-figures">
+    {{ range . }}
+      {{ $full := .image }}{{ $thumb := .image }}
+      {{ with resources.Get .image }}{{ if ne .MediaType.SubType "svg" }}
+        {{ $full = (.Fit "1920x1280 webp q85").RelPermalink }}{{ $thumb = (.Fill "900x600 Center webp q80").RelPermalink }}
+      {{ end }}{{ end }}
+      <li class="col-md-12 col-xl-8">
+        <figure class="efpl-figure mb-0">
+          <a class="js-parvus-lightbox d-block" href="{{ $full }}" data-group="figures" {{ with .caption }}data-caption="{{ . }}"{{ end }}>
+            <img src="{{ $thumb }}" alt="{{ .alt_text }}" loading="lazy" decoding="async">
+            <span class="visually-hidden">(opens a larger view)</span>
+          </a>
+          {{ with .caption }}<figcaption class="small mt-2">{{ . | markdownify }}</figcaption>{{ end }}
+        </figure>
+      </li>
+    {{ end }}
+  </ul>
+{{ end }}
+
+{{ with .videos }}
+  <h2 class="efpl-section-title mt-6">Videos</h2>
+  {{ partial "bookshop" (slice "efpl/section/video-grid" (dict "items" . "heading" true)) }}
+{{ end }}
+
+{{ with .references }}
+  <h2 class="efpl-section-title mt-6">Publications from this project</h2>
+  <ol class="efpl-refs">
+    {{ range . }}
+      <li>{{ .citation | markdownify }}{{ with .url }} <a href="{{ . }}">View article</a>{{ end }}</li>
+    {{ end }}
+  </ol>
+{{ end }}
+
+{{/* previous / next project, in speed-bar order */}}
+{{ $list := sort site.Data.projects "position" }}
+{{ $idx := -1 }}
+{{ range $i, $p := $list }}{{ if eq $p.slug $slug }}{{ $idx = $i }}{{ end }}{{ end }}
+{{ if ge $idx 0 }}
+  {{ $n := len $list }}
+  {{ $prev := index $list (mod (add $idx (sub $n 1)) $n) }}
+  {{ $next := index $list (mod (add $idx 1) $n) }}
+  <nav class="efpl-pn mt-6" aria-label="More projects">
+    <a class="efpl-pn__link" href="{{ printf "/research/%s/" $prev.slug | relURL }}"><span class="small d-block"><span class="fa-solid fa-arrow-left" aria-hidden="true"></span> Previous project</span>{{ $prev.title }}</a>
+    <a class="efpl-pn__link text-end" href="{{ printf "/research/%s/" $next.slug | relURL }}"><span class="small d-block">Next project <span class="fa-solid fa-arrow-right" aria-hidden="true"></span></span>{{ $next.title }}</a>
+  </nav>
+{{ end }}

@@ -1,0 +1,80 @@
+# ONE PLACE FOR ALL RESEARCH PROJECTS
+# The home-page speed bar, the research tiles and the research pages all read this list.
+# To add a project: copy a block, give it a new slug, and create content/research/<slug>.md
+#
+# position: where the project sits on the "speed bar" (0 = still water, 100 = fastest).
+#           It is schematic, not a measured value. Incompressible projects should stay
+#           below 30; compressible (supersonic) projects should be above 50.
+# row:      "above" or "below" the bar. Alternate them so the labels don't overlap.
+
+- slug: plunging-plates
+  title: Plunging Plates
+  regime: incompressible
+  position: 7
+  row: below
+  image: /uploads/projects/plunging-plates.jpg
+  alt: "[Describe the image, e.g. PIV vorticity field behind a plunging plate]"
+  summary: Wakes and forces of rigid and flexible plates oscillating in still water.
+
+- slug: vortex-rings
+  title: Vortex Rings
+  regime: incompressible
+  position: 15
+  row: above
+  image: /uploads/projects/vortex-rings.jpg
+  alt: "[Describe the image]"
+  summary: How vortex rings form, travel and break down, including inclined rings.
+
+- slug: free-surface-flows
+  title: Free-Surface Flows
+  regime: incompressible
+  position: 23
+  row: below
+  image: /uploads/projects/free-surface-flows.jpg
+  alt: "[Describe the image]"
+  summary: Vortices meeting the air–water interface and the surface signatures they leave.
+
+- slug: sweeping-jets
+  title: Sweeping Jets
+  regime: compressible
+  position: 56
+  row: above
+  image: /uploads/projects/sweeping-jets.jpg
+  alt: "[Describe the image]"
+  summary: Self-oscillating jets that sweep from side to side without moving parts.
+
+- slug: free-and-impinging-jets
+  title: Free and Impinging Jets
+  regime: compressible
+  position: 64
+  row: below
+  image: /uploads/projects/free-and-impinging-jets.jpg
+  alt: "[Describe the image]"
+  summary: Shock-cell structure, feedback and instabilities of supersonic jets hitting a wall.
+
+- slug: swirling-jets
+  title: Swirling Jets
+  regime: compressible
+  position: 72
+  row: above
+  image: /uploads/projects/swirling-jets.jpg
+  alt: "[Describe the image]"
+  summary: How swirl selects instability modes and drives shock-cell oscillations.
+
+- slug: jet-plate-interaction
+  title: Jet–Plate Interaction
+  regime: compressible
+  position: 81
+  row: below
+  image: /uploads/projects/jet-plate-interaction.jpg
+  alt: "[Describe the image]"
+  summary: Supersonic jets flowing over a nearby plate, and shock-induced separation.
+
+- slug: ejector-design
+  title: Ejector Design
+  regime: compressible
+  position: 90
+  row: above
+  image: /uploads/projects/ejector-design.jpg
+  alt: "[Describe the image]"
+  summary: Supersonic ejectors that use a high-speed jet to entrain and pump a secondary flow.

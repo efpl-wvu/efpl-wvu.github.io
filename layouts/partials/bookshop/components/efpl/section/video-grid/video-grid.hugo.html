@@ -1,0 +1,33 @@
+{{/*
+  EFPL video grid. Each item: title, description, and ONE of
+    youtube_id: the code after "v=" in a YouTube link (privacy-enhanced embed)
+    mp4: path to a short silent clip in assets/uploads/videos/
+  poster: still image shown before playing. Without a video it shows "coming soon".
+  Silent clips need no captions, but every video needs a one-sentence description.
+*/}}
+{{ $items := .items }}
+{{ $hasHeading := .heading }}
+<ul class="row g-4 list-unstyled mb-0">
+  {{ range $items }}
+    {{ $poster := .poster }}
+    {{ with .poster }}{{ with resources.Get . }}{{ if ne .MediaType.SubType "svg" }}{{ $poster = (.Fill "960x540 Center webp q80").RelPermalink }}{{ end }}{{ end }}{{ end }}
+    <li class="col-md-12 col-xl-8">
+      <figure class="efpl-video mb-0">
+        <div class="ratio ratio-16x9 bg-wvu-coal">
+          {{ if .youtube_id }}
+            <iframe src="https://www.youtube-nocookie.com/embed/{{ .youtube_id }}" title="{{ .title }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          {{ else if .mp4 }}
+            <video controls preload="none" playsinline {{ with $poster }}poster="{{ . }}"{{ end }} aria-label="{{ .title }}"><source src="{{ .mp4 | relURL }}" type="video/mp4"></video>
+          {{ else }}
+            {{ with $poster }}<img src="{{ . }}" alt="" class="object-fit-cover">{{ end }}
+            <span class="efpl-video__soon"><span class="fa-solid fa-film" aria-hidden="true"></span> Video coming soon</span>
+          {{ end }}
+        </div>
+        <figcaption class="mt-2">
+          {{ if $hasHeading }}<h3 class="h6 mb-1">{{ .title }}</h3>{{ else }}<h2 class="h6 mb-1">{{ .title }}</h2>{{ end }}
+          {{ with .description }}<span class="small d-block">{{ . | markdownify }}</span>{{ end }}
+        </figcaption>
+      </figure>
+    </li>
+  {{ end }}
+</ul>

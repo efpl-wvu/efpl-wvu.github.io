@@ -1,0 +1,51 @@
+{{/*
+  EFPL "speed bar": every project placed on a schematic scale from still water
+  to supersonic flow. Projects come from data/projects.yml.
+
+  Accessibility: the markers are an ordinary list of links (slowest to fastest),
+  each with its flow regime in text. The track, ticks and preview cards are
+  decoration; preview cards appear on hover and on keyboard focus. On small
+  screens the same list is shown as stacked cards.
+*/}}
+{{ $projects := sort (site.Data.projects | default slice) "position" }}
+{{ $hasHeading := .heading }}
+
+<div class="efpl-speed">
+  <div class="efpl-speed__frame">
+    <div class="efpl-speed__track" aria-hidden="true">
+      <span class="efpl-speed__zone efpl-speed__zone--inc">Incompressible</span>
+      <span class="efpl-speed__zone efpl-speed__zone--comp">Compressible</span>
+      <span class="efpl-speed__tick" style="left: 0%"><span>Still water</span></span>
+      <span class="efpl-speed__tick" style="left: 32%"><span>Ma ≈ 0.3</span></span>
+      <span class="efpl-speed__tick efpl-speed__tick--sonic" style="left: 46%"><span>Ma = 1</span></span>
+      <span class="efpl-speed__tick" style="left: 100%"><span>Supersonic</span></span>
+    </div>
+
+    <ul class="efpl-speed__markers list-unstyled mb-0" aria-label="Research projects, from slowest to fastest flow">
+      {{ range $projects }}
+        {{ $thumb := .image }}
+        {{ with resources.Get .image }}{{ if ne .MediaType.SubType "svg" }}{{ $thumb = (.Fill "480x300 Center webp q80").RelPermalink }}{{ end }}{{ end }}
+        {{ $edge := "" }}
+        {{ if lt .position 14 }}{{ $edge = "is-left" }}{{ else if gt .position 86 }}{{ $edge = "is-right" }}{{ end }}
+        <li class="efpl-speed__item efpl-speed__item--{{ .row | default "above" }} efpl-speed__item--{{ .regime }} {{ $edge }}" style="--pos: {{ .position }}%;">
+          <a class="efpl-speed__link" href="{{ printf "/research/%s/" .slug | relURL }}">
+            <span class="efpl-speed__dot" aria-hidden="true"></span>
+            <span class="efpl-speed__label">
+              <span class="efpl-speed__mchip efpl-tile__chip efpl-tile__chip--{{ .regime }} me-2" aria-hidden="true">{{ if eq .regime "compressible" }}Compressible{{ else }}Incompressible{{ end }}</span>
+              {{ .title }}
+              <span class="visually-hidden">({{ if eq .regime "compressible" }}compressible, supersonic flow{{ else }}incompressible flow{{ end }})</span>
+            </span>
+            <span class="efpl-speed__preview" aria-hidden="true">
+              <img src="{{ $thumb }}" alt="" loading="lazy" decoding="async">
+              <span class="efpl-speed__preview-text">
+                <span class="efpl-speed__chip">{{ if eq .regime "compressible" }}Compressible{{ else }}Incompressible{{ end }}</span>
+                <span class="d-block small mt-2">{{ .summary }}</span>
+              </span>
+            </span>
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+  </div>
+  <p class="efpl-speed__note small mb-0 mt-3">Schematic scale; positions are illustrative, not to scale.</p>
+</div>

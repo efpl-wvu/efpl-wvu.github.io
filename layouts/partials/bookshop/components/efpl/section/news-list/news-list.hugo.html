@@ -1,0 +1,25 @@
+{{/* EFPL news list: every item in data/news.yml, grouped by year. */}}
+{{ $news := sort (site.Data.news | default slice) "date" "desc" }}
+{{ $byYear := slice }}
+<div class="row justify-content-center">
+  <div class="col-xl-18">
+    {{ $year := "" }}
+    {{ range $news }}
+      {{ $y := time.Format "2006" .date }}
+      {{ if ne $y $year }}
+        {{ if ne $year "" }}</ul>{{ end }}
+        <h2 class="efpl-year">{{ $y }}</h2>
+        <ul class="efpl-news list-unstyled mb-5">
+        {{ $year = $y }}
+      {{ end }}
+      <li class="efpl-news__item">
+        <span class="efpl-news__date">{{ time.Format "Jan 2006" .date }}</span>
+        <span class="efpl-news__body">
+          <h3 class="efpl-news__title h5 mb-1">{{ with .link }}<a href="{{ . }}">{{ end }}{{ .title }}{{ with .link }}</a>{{ end }}</h3>
+          <span class="d-block">{{ .text | markdownify }}</span>
+        </span>
+      </li>
+    {{ end }}
+    {{ if ne $year "" }}</ul>{{ end }}
+  </div>
+</div>

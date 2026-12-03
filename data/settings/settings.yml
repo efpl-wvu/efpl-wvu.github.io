@@ -1,0 +1,89 @@
+# Site-wide settings for the EFPL website (masthead, menu, footer).
+# Items in [square brackets] are placeholders: replace them before launch.
+
+meta_data:
+  description: >-
+    The Experimental Flow Physics Lab (EFPL) at West Virginia University studies
+    fluid flows from water tanks to supersonic jets using optical diagnostics and
+    data-driven analysis.
+  social_media_image: /uploads/hero/slide-1.jpg
+  keywords:
+
+social_media_accounts: []
+
+alert_banner:
+  is_active: false
+  alert_type: info
+  home_page_only: false
+  markdown:
+
+masthead:
+  parent_org: Mechanical, Materials and Aerospace Engineering
+  parent_org_url: https://mmae.statler.wvu.edu
+  buttons:
+    button_1:
+      text: Join Us
+      url: /join/
+    button_2:
+      text:
+      url:
+    button_3:
+      text:
+      url:
+
+primary_navigation:
+  hide_primary_nav: false
+  enable_dropdowns: true
+  nav_links:
+    - text: Research
+      link: /research/
+      sub_nav_links:
+        - text: Research Overview
+          link: /research/
+        - text: Compressible Flows
+          link: /research/compressible-flows/
+        - text: Incompressible Flows
+          link: /research/incompressible-flows/
+    - text: Team
+      link: /team/
+    - text: Publications
+      link: /publications/
+      sub_nav_links:
+        - text: Journal Articles
+          link: /publications/
+        - text: Conferences
+          link: /conferences/
+    - text: Facilities
+      link: /facilities/
+    - text: Videos
+      link: /videos/
+    - text: Teaching
+      link: /teaching/
+    - text: News
+      link: /news/
+    - text: Join Us
+      link: /join/
+    - text: Contact
+      link: /contact/
+
+footer:
+  contact_info_blocks:
+    - address_heading: Experimental Flow Physics Lab
+      address_lines:
+        - "[Building name and room number]"
+        - Morgantown, WV 26506
+      phone:
+      email: "[your-email]@mail.wvu.edu"
+  footer_blocks:
+    - _bookshop_name: design-system/footer/quicklinks
+      heading: Quick Links
+      f_quicklink_items:
+        - text: Mechanical, Materials and Aerospace Engineering
+          url: https://mmae.statler.wvu.edu
+        - text: Statler College of Engineering and Mineral Resources
+          url: https://www.statler.wvu.edu
+        - text: MMAE Graduate Programs
+          url: https://mmae.statler.wvu.edu/graduate
+        - text: WVU Graduate Admissions
+          url: https://graduateadmissions.wvu.edu
+    - _bookshop_name: design-system/footer/wvu-resources

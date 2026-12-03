@@ -1,0 +1,37 @@
+{{/*
+  EFPL project tiles: picture tiles linking to each research project.
+  Reads data/projects.yml. Optional field `regime: compressible | incompressible`
+  shows only that group.
+*/}}
+{{ $filter := .regime }}
+{{ $hasHeading := .heading }}
+{{ $all := site.Data.projects | default slice }}
+{{ $list := slice }}
+{{ range $all }}{{ if or (not $filter) (eq .regime $filter) }}{{ $list = $list | append . }}{{ end }}{{ end }}
+{{ if not $filter }}
+  {{/* compressible first, then incompressible, each in speed-bar order reversed for variety */}}
+  {{ $list = sort $list "position" "desc" }}
+{{ end }}
+
+<ul class="efpl-tiles row g-3 g-xl-4 list-unstyled mb-0">
+  {{ range $list }}
+    {{ $src := .image }}
+    {{ with resources.Get .image }}{{ if ne .MediaType.SubType "svg" }}{{ $src = (.Fill "800x600 Center webp q80").RelPermalink }}{{ end }}{{ end }}
+    <li class="col-sm-12 col-lg-8 col-xl-6">
+      <a class="efpl-tile" href="{{ printf "/research/%s/" .slug | relURL }}">
+        <img class="efpl-tile__img" src="{{ $src }}" alt="" loading="lazy" decoding="async">
+        <span class="efpl-tile__shade" aria-hidden="true"></span>
+        <span class="efpl-tile__body">
+          <span class="efpl-tile__chip efpl-tile__chip--{{ .regime }}">{{ if eq .regime "compressible" }}Compressible{{ else }}Incompressible{{ end }}</span>
+          {{ if $hasHeading }}
+            <h3 class="efpl-tile__title">{{ .title }}</h3>
+          {{ else }}
+            <h2 class="efpl-tile__title">{{ .title }}</h2>
+          {{ end }}
+          <span class="efpl-tile__summary">{{ .summary }}</span>
+        </span>
+        <span class="efpl-tile__arrow" aria-hidden="true"><svg class="efpl-ico" viewBox="0 0 16 16" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+      </a>
+    </li>
+  {{ end }}
+</ul>

@@ -1,0 +1,43 @@
+{{/*
+  EFPL home "news + featured paper" section.
+  Left: the newest `count` items from data/news.yml.
+  Right: one featured publication (fields under `featured:`).
+*/}}
+{{ $count := .count | default 3 }}
+{{ $news := first $count (sort (site.Data.news | default slice) "date" "desc") }}
+{{ $f := .featured }}
+
+<div class="row gx-xl-6 gy-5">
+  <div class="col-lg-14">
+    <h2 class="efpl-kicker">Latest News</h2>
+    <ul class="efpl-news list-unstyled mb-4">
+      {{ range $news }}
+        <li class="efpl-news__item">
+          <span class="efpl-news__date">{{ time.Format "Jan 2006" .date }}</span>
+          <span class="efpl-news__body">
+            <h3 class="efpl-news__title h5 mb-1">{{ with .link }}<a href="{{ . }}">{{ end }}{{ .title }}{{ with .link }}</a>{{ end }}</h3>
+            <span class="d-block">{{ .text | markdownify }}</span>
+          </span>
+        </li>
+      {{ end }}
+    </ul>
+    <a class="btn wvu-b-btn" href="{{ "/news/" | relURL }}">All news <span class="fa-solid fa-arrow-right" aria-hidden="true"></span></a>
+  </div>
+
+  {{ with $f }}
+    {{ $src := .image }}
+    {{ with resources.Get .image }}{{ if ne .MediaType.SubType "svg" }}{{ $src = (.Fill "900x600 Center webp q80").RelPermalink }}{{ end }}{{ end }}
+    <div class="col-lg-10">
+      <h2 class="efpl-kicker">Featured Publication</h2>
+      <article class="efpl-paper">
+        {{ with .image }}<img class="efpl-paper__img" src="{{ $src }}" alt="{{ $f.alt_text }}" loading="lazy" decoding="async">{{ end }}
+        <div class="efpl-paper__body">
+          {{ with .journal }}<p class="efpl-paper__journal small mb-2">{{ . }}</p>{{ end }}
+          <h3 class="h4 mb-2">{{ .title }}</h3>
+          {{ with .authors }}<p class="small mb-3">{{ . | markdownify }}</p>{{ end }}
+          {{ with .url }}<a class="btn wvu-b-btn btn-sm" href="{{ . }}">View article<span class="visually-hidden">: {{ $f.title }}</span> <span class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></span></a>{{ end }}
+        </div>
+      </article>
+    </div>
+  {{ end }}
+</div>

@@ -1,0 +1,574 @@
+// ==========================================================================
+// EFPL additions to the WVU Design System v3
+// Uses only WVU brand colors ($wvu-*), WVU type utilities and Bootstrap.
+// No rounded corners or decorative borders, per WVU design guidelines.
+// All motion is switched off when the visitor asks for reduced motion.
+// ==========================================================================
+
+$efpl-shade: rgba(0, 20, 45, 0.9);
+
+// --- shared bits -----------------------------------------------------------
+.efpl-ico { width: 1em; height: 1em; fill: currentColor; flex: 0 0 auto; }
+
+.efpl-kicker {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-left: 4px solid $wvu-gold;
+  padding-left: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.efpl-section-title {
+  font-size: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.efpl-year {
+  font-size: 2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 4px solid $wvu-gold;
+  display: inline-block;
+}
+
+.efpl-statement {
+  font-size: clamp(1.4rem, 2.4vw, 2.25rem);
+  line-height: 1.35;
+  font-weight: 300;
+  margin: 0;
+
+  p { margin: 0; }
+
+  strong {
+    font-weight: 700;
+    color: $wvu-blue;
+    box-shadow: inset 0 -0.38em 0 rgba($wvu-gold, 0.45);
+  }
+}
+
+// --- flow gallery (home banner) -------------------------------------------
+.efpl-hero {
+  min-height: clamp(520px, calc(100vh - 170px), 920px);
+  min-height: clamp(520px, calc(100svh - 170px), 920px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: $wvu-coal;
+}
+
+.efpl-hero__slides { position: absolute; inset: 0; overflow: hidden; }
+.efpl-hero, .efpl-project-top { overflow: hidden; contain: paint; }
+
+.efpl-hero__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  overflow: hidden;
+
+  &.is-active { opacity: 1; }
+}
+
+.efpl-hero__media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.efpl-hero__slide.is-active .efpl-hero__media { animation: efpl-drift 12s ease-out both; }
+
+@keyframes efpl-drift {
+  from { transform: scale(1.08); }
+  to   { transform: scale(1); }
+}
+
+.efpl-hero__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, $efpl-shade 0%, rgba(0, 20, 45, 0.6) 42%, rgba(0, 20, 45, 0.08) 78%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, transparent 38%);
+}
+
+.efpl-hero__content {
+  z-index: 2;
+  padding-top: 8rem;
+  padding-bottom: 2.75rem;
+}
+
+.efpl-hero__kicker {
+  color: #fff;
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 2.5rem;
+    height: 3px;
+    background: $wvu-gold;
+    vertical-align: middle;
+    margin-right: 0.75rem;
+  }
+}
+
+.efpl-hero__title {
+  font-size: clamp(2.1rem, 6.2vw, 5.75rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.efpl-hero__sub { color: #fff; max-width: 38rem; }
+
+.efpl-hero__bar {
+  position: relative;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.6);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0.6rem 0;
+  color: #fff;
+}
+
+.efpl-hero__btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  font-size: 0.875rem;
+  line-height: 1;
+  padding: 0.55rem 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+
+  &:hover { background: #fff; color: $wvu-blue; }
+}
+
+.efpl-hero__btn--icon { width: 2.4rem; height: 2.4rem; padding: 0; justify-content: center; }
+.efpl-hero__btn { white-space: nowrap; }
+
+@media (max-width: 575.98px) {
+  .efpl-hero__dots { display: none !important; }
+  .efpl-hero__kicker { letter-spacing: 0.12em; }
+}
+
+.efpl-hero__dot {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 12px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  &[aria-current="true"]::before { background: $wvu-gold; }
+  &:hover::before { background: #fff; }
+}
+
+.efpl-hero__caption { color: #fff; }
+.efpl-hero__caption-link { color: $wvu-gold; margin-left: 0.5rem; font-weight: 700; }
+.efpl-hero__caption-link:hover { color: #fff; }
+
+.efpl-hero .btn-wvu-gold { color: $wvu-blue; background: $wvu-gold; border-color: $wvu-gold; }
+.efpl-hero .btn-wvu-gold:hover { background: #fff; border-color: #fff; color: $wvu-blue; }
+
+.efpl-hero :focus-visible,
+.efpl-project-top :focus-visible {
+  outline: 3px solid $wvu-gold;
+  outline-offset: 3px;
+}
+
+// --- speed bar --------------------------------------------------------------
+.efpl-speed__frame {
+  position: relative;
+  height: 330px;
+  margin: 7rem 3rem 0; // room above for the preview cards
+}
+
+.efpl-speed__track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 10px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, $wvu-star-city-blue 0%, $wvu-star-city-blue 22%, #fff 46%, $wvu-gold 62%, $wvu-sunset 100%);
+}
+
+.efpl-speed__zone {
+  position: absolute;
+  top: -150px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.efpl-speed__zone--inc { left: 0; }
+.efpl-speed__zone--comp { left: 46%; padding-left: 0.75rem; }
+
+.efpl-speed__tick {
+  position: absolute;
+  top: 14px;
+  width: 0;
+
+  span {
+    position: absolute;
+    left: 0;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0.95;
+  }
+
+  &:first-of-type span { transform: none; }
+  &:last-of-type span { transform: translateX(-100%); }
+}
+
+// dashed "sonic line" at Ma = 1
+.efpl-speed__tick--sonic::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -175px;
+  height: 330px;
+  border-left: 2px dashed rgba(255, 255, 255, 0.55);
+}
+
+.efpl-speed__markers { position: absolute; inset: 0; }
+
+.efpl-speed__item {
+  position: absolute;
+  left: var(--pos);
+  top: 0;
+  bottom: 0;
+  width: 0;
+}
+
+.efpl-speed__link {
+  position: absolute;
+  left: 0;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  width: max-content;
+  max-width: 10rem;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+}
+
+.efpl-speed__item--above .efpl-speed__link { bottom: calc(50% - 10px); flex-direction: column-reverse; }
+.efpl-speed__item--below .efpl-speed__link { top: calc(50% - 10px); flex-direction: column; }
+
+.efpl-speed__dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%; // a marker on a scale, not a decorative corner
+  background: $wvu-blue;
+  border: 4px solid #fff;
+  position: relative;
+  flex: 0 0 auto;
+  transition: transform 0.2s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 2px;
+    height: 54px;
+    margin-left: -1px;
+    background: rgba(255, 255, 255, 0.7);
+  }
+}
+.efpl-speed__item--above .efpl-speed__dot::after { bottom: 100%; }
+.efpl-speed__item--below .efpl-speed__dot::after { top: 100%; }
+.efpl-speed__item--compressible .efpl-speed__dot { border-color: $wvu-gold; }
+.efpl-speed__item--incompressible .efpl-speed__dot { border-color: $wvu-star-city-blue; }
+
+.efpl-speed__label {
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 2px solid transparent;
+}
+.efpl-speed__item--above .efpl-speed__label { margin-bottom: 54px; }
+.efpl-speed__item--below .efpl-speed__label { margin-top: 54px; }
+
+.efpl-speed__link:hover .efpl-speed__label,
+.efpl-speed__link:focus-visible .efpl-speed__label { border-bottom-color: $wvu-gold; }
+.efpl-speed__link:hover .efpl-speed__dot,
+.efpl-speed__link:focus-visible .efpl-speed__dot { transform: scale(1.25); }
+.efpl-speed__link:focus-visible { outline: 3px solid $wvu-gold; outline-offset: 4px; }
+
+.efpl-speed__preview {
+  position: absolute;
+  left: 50%;
+  width: 15rem;
+  transform: translateX(-50%);
+  background: #fff;
+  color: $wvu-blue;
+  text-align: left;
+  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s;
+  z-index: 10;
+  pointer-events: none;
+
+  img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+}
+.efpl-speed__preview-text { display: block; padding: 0.75rem 0.9rem 0.9rem; }
+.efpl-speed__item--above .efpl-speed__preview { bottom: calc(100% + 0.5rem); }
+.efpl-speed__item--below .efpl-speed__preview { top: calc(100% + 0.5rem); }
+.efpl-speed__item.is-left .efpl-speed__preview { left: 0; transform: none; }
+.efpl-speed__item.is-right .efpl-speed__preview { left: auto; right: 0; transform: none; }
+
+.efpl-speed__link:hover .efpl-speed__preview,
+.efpl-speed__link:focus-visible .efpl-speed__preview { opacity: 1; visibility: visible; }
+
+.efpl-speed__chip {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.45rem;
+  background: $wvu-blue;
+  color: #fff;
+}
+.efpl-speed__mchip.efpl-tile__chip { display: none; }
+
+.efpl-speed__note { opacity: 0.95; text-align: right; margin-right: 3rem !important; }
+
+// phones and tablets: a plain list of projects
+@media (max-width: 991.98px) {
+  .efpl-speed__frame { height: auto; margin: 0; }
+  .efpl-speed__track { display: none; }
+  .efpl-speed__markers {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.75rem;
+  }
+  .efpl-speed__item { position: static; width: auto; }
+  .efpl-speed__link {
+    position: static;
+    transform: none;
+    flex-direction: row !important;
+    max-width: none;
+    width: 100%;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    text-align: left;
+  }
+  .efpl-speed__dot::after { display: none; }
+  .efpl-speed__label { margin: 0 !important; padding: 0; flex: 1 1 auto; }
+  .efpl-speed__mchip.efpl-tile__chip { display: inline-block; }
+  .efpl-speed__preview { display: none; }
+  .efpl-speed__note { display: none; }
+}
+
+// --- project tiles ----------------------------------------------------------
+.efpl-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  background: $wvu-blue;
+
+  &:hover, &:focus-visible { color: #fff; }
+  &:focus-visible { outline: 3px solid $wvu-gold; outline-offset: 3px; }
+}
+
+.efpl-tile__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.efpl-tile:hover .efpl-tile__img,
+.efpl-tile:focus-visible .efpl-tile__img { transform: scale(1.06); }
+
+.efpl-tile__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 20, 45, 0.94) 0%, rgba(0, 20, 45, 0.6) 40%, rgba(0, 20, 45, 0) 68%);
+}
+
+.efpl-tile__body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.25rem 1.25rem 1.1rem;
+}
+
+.efpl-tile__title {
+  color: #fff;
+  font-size: 1.45rem;
+  margin: 0.55rem 0 0.25rem;
+}
+
+.efpl-tile__summary { display: block; font-size: 0.875rem; line-height: 1.35; }
+
+.efpl-tile__arrow {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $wvu-gold;
+  color: $wvu-blue;
+  transition: transform 0.25s ease;
+}
+.efpl-tile:hover .efpl-tile__arrow,
+.efpl-tile:focus-visible .efpl-tile__arrow { transform: translateX(4px); }
+
+.efpl-tile__chip {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.5rem;
+}
+.efpl-tile__chip--compressible { background: $wvu-gold; color: $wvu-blue; }
+.efpl-tile__chip--incompressible { background: $wvu-star-city-blue; color: $wvu-blue; }
+.efpl-tile__chip--upcoming { background: $wvu-sunset; color: $wvu-coal; }
+.efpl-tile__chip--taught { background: $wvu-blue; color: #fff; }
+
+// --- news + featured paper --------------------------------------------------
+.efpl-news__item {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1.25rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.14);
+}
+.efpl-news__date {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $wvu-old-gold;
+  padding-top: 0.2rem;
+}
+.efpl-news__body p { margin-bottom: 0; }
+
+.efpl-paper {
+  background: #fff;
+  color: $wvu-blue;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+
+  h3 { color: $wvu-blue; }
+}
+.efpl-paper__img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.efpl-paper__body { padding: 1.5rem 1.75rem 1.75rem; }
+.efpl-paper__journal {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $wvu-old-gold;
+}
+
+// --- project pages ----------------------------------------------------------
+.efpl-project-top {
+  min-height: 440px;
+  display: flex;
+  align-items: flex-end;
+  background: $wvu-coal;
+}
+.efpl-project-top__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.efpl-project-top__content { z-index: 2; padding-top: 7rem; padding-bottom: 3rem; }
+
+.efpl-key {
+  border-left: 6px solid $wvu-gold;
+  background: rgba($wvu-gold, 0.14);
+  padding: 1.5rem 2rem;
+}
+.efpl-key__text { font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.4; }
+.efpl-key__text p { margin: 0; }
+
+.efpl-prose { font-size: 1.075rem; }
+.efpl-prose h2, .efpl-prose h3 { margin-top: 1.5rem; }
+
+.efpl-glance {
+  background: $wvu-blue;
+  color: #fff;
+  padding: 2rem;
+}
+.efpl-glance .efpl-kicker { color: #fff; }
+.efpl-tags li {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+.efpl-figure img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.efpl-figure a:focus-visible { outline: 3px solid $wvu-gold; outline-offset: 3px; }
+
+.efpl-refs li { margin-bottom: 0.75rem; }
+
+.efpl-pn {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+.efpl-pn__link { font-weight: 700; text-decoration: none; font-size: 1.2rem; }
+
+// --- videos and courses ---------------------------------------------------
+.efpl-video__soon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #fff;
+  font-weight: 700;
+  background: rgba(0, 20, 45, 0.55);
+}
+
+.efpl-course {
+  background: #fff;
+  border-top: 6px solid $wvu-blue;
+  padding: 1.75rem;
+}
+.efpl-course__code {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: $wvu-blue;
+}
+
+// --- reduced motion: no fades, drifts or zooms ------------------------------
+@media (prefers-reduced-motion: reduce) {
+  .efpl-hero__slide,
+  .efpl-tile__img,
+  .efpl-tile__arrow,
+  .efpl-speed__dot,
+  .efpl-speed__preview { transition: none !important; }
+  .efpl-hero__slide.is-active .efpl-hero__media { animation: none !important; }
+  .efpl-tile:hover .efpl-tile__img { transform: none; }
+}
+.is-reduced-motion .efpl-hero__slide { transition: none; }
+.is-reduced-motion .efpl-hero__slide.is-active .efpl-hero__media { animation: none; }

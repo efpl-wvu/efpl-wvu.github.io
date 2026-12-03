@@ -1,0 +1,43 @@
+# Experimental Flow Physics Lab (EFPL) website
+# Built on the WVU Design System v3 Hugo theme (Option A static site).
+baseURL: 'https://efpl.wvu.edu/'
+languageCode: 'en-us'
+title: 'Experimental Flow Physics Lab'
+timeZone: America/New_York
+enableRobotsTXT: true
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+
+module:
+  hugoVersion:
+    extended: true
+    min: '0.146.0'
+  imports:
+    - path: github.com/wvuweb/wvu-ds-v3-hugo
+    - path: github.com/cloudcannon/bookshop/hugo/v3
+    - path: github.com/wvuweb/wvu-ds-v3-bookshop-components
+      mounts:
+        - source: component-library
+          target: layouts/partials/bookshop/
+        - source: component-library
+          target: assets/bookshop/
+  mounts:
+    - { source: content, target: content }
+    - { source: data, target: data }
+    - { source: layouts, target: layouts }
+    - { source: archetypes, target: archetypes }
+    - { source: assets, target: assets }
+    - { source: static, target: static }
+    # Images live in assets/uploads so Hugo can resize them; also publish the originals.
+    - { source: assets/uploads, target: static/uploads }
+
+caches:
+  images:
+    dir: :resourceDir/_gen
+    maxAge: -1
+
+params:
+  audience: general
