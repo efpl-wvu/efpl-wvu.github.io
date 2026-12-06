@@ -153,8 +153,8 @@ content_blocks:
           supersonic jets, and contributes to a study of supersonic jets
           impinging on a surface.
         image: /uploads/people/frazer-glen.jpg
-        email:
-        url:
+        email: https://www.linkedin.com/in/frazer-glen-a3b873248/
+        url: LinkedIn
       - name: "Colin Bailey"
         role: "Undergraduate Researcher, Mechanical and Aerospace Engineering"
         research: >-
