@@ -9,11 +9,14 @@
     image     e.g. /uploads/people/jane-doe.jpg  (portrait, 3:4 works best)
     email     optional
     url       optional link (Google Scholar, LinkedIn, personal page)
+    link_text optional label for that link, e.g. "LinkedIn" (default "Profile")
+  With no image, a placeholder appears and is marked decorative (empty alt).
 */}}
 {{ $hasHeading := .heading }}
 <div class="row gx-lg-5 justify-content-center mb-n5">
   {{ range .people }}
     {{ $name := .name }}
+    {{ $linkText := .link_text | default "Profile" }}
     {{ $src := .image | default "/uploads/headshot-placeholder.jpg" }}
     {{- if not site.Params.env_bookshop_live -}}
       {{ $img := resources.Get $src }}
@@ -24,7 +27,7 @@
     <div class="col-sm-12 col-lg-8 col-xl-6 mb-5">
       <div class="h-100 wvu-b-subtle wvu-b-border wvu-b-shadow">
         <div class="ratio ratio-3x4">
-          <img loading="lazy" class="object-fit-cover" src="{{ $src }}" alt="Portrait of {{ .name }}" />
+          <img loading="lazy" class="object-fit-cover" src="{{ $src }}" alt="{{ if .image }}Portrait of {{ .name }}{{ end }}" />
         </div>
         <div class="p-4">
           {{ if $hasHeading }}
@@ -35,7 +38,7 @@
           {{ with .role }}<p class="small fw-bold mb-2">{{ . }}</p>{{ end }}
           {{ with .research }}<div class="small mb-2">{{ . | markdownify }}</div>{{ end }}
           {{ with .email }}<p class="small mb-1"><span class="fa-solid fa-envelope" aria-hidden="true"></span> <a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
-          {{ with .url }}<p class="small mb-0"><span class="fa-solid fa-link" aria-hidden="true"></span> <a href="{{ . }}">Profile<span class="visually-hidden"> of {{ $name }}</span></a></p>{{ end }}
+          {{ with .url }}<p class="small mb-0"><span class="fa-solid fa-link" aria-hidden="true"></span> <a href="{{ . }}">{{ $linkText }}<span class="visually-hidden">{{ if ne $linkText "Profile" }} profile{{ end }} of {{ $name }}</span></a></p>{{ end }}
         </div>
       </div>
     </div>
