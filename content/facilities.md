@@ -93,7 +93,7 @@ content_blocks:
           swirling and sweeping jets.
       - title: Arc-Heated Hypersonic Tunnel
         image: /uploads/facilities/arc-tunnel.jpg
-        alt_text: "Pink air-plasma plume inside the arc-tunnel test chamber"
+        alt_text: "Arc-heated hypersonic tunnel: the cream-colored test chamber with its viewing window (left) and the pink air-plasma jet seen through the window during a run (right)"
         text: >-
           A 78 kW electric-arc-heated, continuous-running tunnel that produces
           air plasma with total enthalpy up to about 37,200 kJ/kg and speeds
@@ -102,17 +102,22 @@ content_blocks:
           wakes and boundary layers.
       - title: Environmental Wind Tunnel
         image: /uploads/facilities/environmental-tunnel.jpg
-        alt_text: "View down the optically accessible test section of the environmental wind tunnel"
+        alt_text: "Environmental wind tunnel: looking downstream inside the fetch past its observation windows (left) and the array of six drive fans at the end of the tunnel (right)"
         text: >-
-          A long fetch section grows an atmospheric boundary layer ahead of an
-          optically accessible test section, driven by a fan array. The floor
-          can be changed to model flow over different surfaces and materials.
+          A boundary-layer wind tunnel for flows over terrain and structures.
+          Its 10 m (32 ft) fetch, 1.2 m wide and 0.9 m tall with an adjustable
+          ceiling, uses spires
+          and removable floor roughness to grow a simulated atmospheric
+          boundary layer about 0.6 m thick ahead of an open-jet test section.
+          Windows along the fetch allow PIV and imaging. Six 15 hp vane-axial
+          fans with variable-frequency drives are designed for speeds above
+          30 m/s (S. N. Rotruck, M.S. thesis, WVU, 2016).
       - title: Subsonic Wind Tunnel
         image: /uploads/facilities/subsonic-tunnel.jpg
-        alt_text: "Blue single-pass subsonic wind tunnel on its stand"
+        alt_text: "Blue subsonic wind tunnel with its windowed test section, in front of the CTHA anechoic chamber"
         text: >-
-          A single-pass, low-turbulence tunnel with a 0.22 m × 0.22 m test
-          section and speeds from 0 to 8 m/s. Instruments include a
+          A low-turbulence tunnel with a 0.22 m × 0.22 m test section and
+          speeds from 0 to 8 m/s. Instruments include a
           three-component strain-gauge balance, smoke visualization,
           manometers, hot-wire anemometry and force sensors.
       - title: Anechoic Chamber
@@ -148,8 +153,7 @@ content_blocks:
           camera (2336 × 1752) and a timing unit with sub-nanosecond
           resolution for phase-locked runs. A 5 W continuous 532 nm laser
           with the high-speed camera gives time-resolved PIV and
-          laser-induced fluorescence. We also run stereo PIV and phosphor
-          thermometry.
+          laser-induced fluorescence.
       - title: High-Speed Imaging
         image: /uploads/facilities/high-speed-camera.jpg
         alt_text: "Phantom VEO high-speed camera on an optical breadboard"
@@ -167,6 +171,14 @@ content_blocks:
           Phantom camera it records time-resolved images of shock cells,
           shear layers and density gradients at tens of thousands of frames
           per second.
+      - title: Laser Doppler Velocimetry
+        text: >-
+          A three-component LDV system with a 5 W Coherent Innova 70C
+          argon-ion laser, frequency shifting and burst-correlation processing,
+          for point velocities, turbulence statistics and near-wall profiles.
+          A computer-controlled traverse (1, 2 or 3 axes, up to 1 m × 1 m ×
+          1 m, 6.25 µm resolution, ±10 µm repeatability) maps LDV and PIV
+          probes automatically.
     settings:
       styles:
         audience: general
@@ -181,16 +193,8 @@ content_blocks:
     use_common_wrapper: true
 
   - _bookshop_name: design-system/section/cards
-    heading: Measurement, Fabrication and Computing
+    heading: Fabrication and Computing
     items:
-      - title: Laser Doppler Velocimetry
-        text: >-
-          A three-component LDV system with a 5 W Coherent Innova 70C
-          argon-ion laser, frequency shifting and burst-correlation processing,
-          for point velocities, turbulence statistics and near-wall profiles.
-          A computer-controlled traverse (1, 2 or 3 axes, up to 1 m × 1 m ×
-          1 m, 6.25 µm resolution, ±10 µm repeatability) maps LDV and PIV
-          probes automatically.
       - title: 3D Printing and Model Fabrication
         text: >-
           A Formlabs Form 4 Complete Package: a masked-stereolithography resin
