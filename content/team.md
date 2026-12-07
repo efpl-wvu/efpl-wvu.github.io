@@ -194,7 +194,7 @@ content_blocks:
     text: |
       - Jeremie Clark (2025)
       - Andre Mohler (2025)
-      - Nyle Bajwa
+      - Nyle Bajwa (2025-2026)
     settings:
       styles:
         audience: general
