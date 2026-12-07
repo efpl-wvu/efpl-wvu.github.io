@@ -12,40 +12,83 @@ content_blocks:
   # For each video, fill in ONE of:
   #   youtube_id: the code after "v=" in the YouTube link (best for long videos, includes captions)
   #   mp4: /uploads/videos/<file>.mp4  (short silent clips under ~20 MB)
+  # poster: a still image shown before the video plays (/uploads/videos/posters/<file>.jpg).
   # Videos with sound need captions. Every video needs a one-sentence description.
   - _bookshop_name: efpl/section/video-grid
     aria_label: Lab videos
     items:
-      - title: "Swirling supersonic jet"
-        description: "[One sentence: what the video shows, the method and the frame rate.]"
-        youtube_id:
-        mp4:
-        poster: /uploads/projects/swirling-jets.jpg
-      - title: "Impinging supersonic jet"
-        description: "[One sentence: what the video shows, the method and the frame rate.]"
-        youtube_id:
-        mp4:
-        poster: /uploads/projects/free-and-impinging-jets.jpg
-      - title: "Jet–plate interaction"
-        description: "[One sentence: what the video shows, the method and the frame rate.]"
-        youtube_id:
-        mp4:
-        poster: /uploads/projects/jet-plate-interaction.jpg
-      - title: "Vortex ring approaching a free surface"
-        description: "[One sentence: what the video shows, the method and the frame rate.]"
-        youtube_id:
-        mp4:
-        poster: /uploads/projects/vortex-rings.jpg
-      - title: "Plunging plate wake"
-        description: "[One sentence: what the video shows, the method and the frame rate.]"
-        youtube_id:
-        mp4:
-        poster: /uploads/projects/plunging-plates.jpg
-      - title: "Sweeping jet"
-        description: "[One sentence: what the video shows, the method and the frame rate.]"
-        youtube_id:
-        mp4:
-        poster: /uploads/projects/sweeping-jets.jpg
+      - title: "Impinging supersonic jets, C–D nozzle"
+        description: "Schlieren movies of jets from a convergent–divergent nozzle striking a wall three exit diameters away at NPR = 3, 7, 9 and 19. Recorded at 6,000 frames per second and shown slowed down. [Free and impinging jets](/research/free-and-impinging-jets/)"
+        mp4: /uploads/videos/impinging-jet-cd-nozzle.mp4
+        poster: /uploads/videos/posters/impinging-jet-cd-nozzle.jpg
+      - title: "Impinging supersonic jets, convergent nozzle"
+        description: "Schlieren movies of jets from a convergent nozzle striking a wall three exit diameters away at NPR = 3, 7, 9 and 19, shown slowed down. [Free and impinging jets](/research/free-and-impinging-jets/)"
+        mp4: /uploads/videos/impinging-jet-convergent-nozzle.mp4
+        poster: /uploads/videos/posters/impinging-jet-convergent-nozzle.jpg
+      - title: "Impinging jets with and without swirl"
+        description: "Schlieren movies of jets from a convergent nozzle striking a wall 3.5 exit diameters away: no swirl at NPR = 4.4, no swirl at NPR = 6.1 and the strongest swirl setting at NPR = 6.1, shown slowed down in false color (warm colors are brighter than the background, blue is darker). [Swirling jets](/research/swirling-jets/)"
+        mp4: /uploads/videos/swirl-impinging-comparison.mp4
+        poster: /uploads/videos/posters/swirl-impinging-comparison.jpg
+      - title: "Swirling supersonic free jets"
+        description: "High-speed schlieren movies of supersonic free jets from the swirl plenum under different inlet settings, shown slowed down. [Swirling jets](/research/swirling-jets/)"
+        mp4: /uploads/videos/swirl-free-jets.mp4
+        poster: /uploads/videos/posters/swirl-free-jets.jpg
+      - title: "Underexpanded free jet"
+        description: "Schlieren movie of a supersonic free jet at room temperature and a nozzle pressure ratio of 20. [Free and impinging jets](/research/free-and-impinging-jets/)"
+        mp4: /uploads/videos/free-jet-npr20.mp4
+        poster: /uploads/videos/posters/free-jet-npr20.jpg
+      - title: "Low-temperature free jet"
+        description: "Schlieren movie of a supersonic free jet supplied with cryogenically cooled gas at a nozzle pressure ratio of 10. [Free and impinging jets](/research/free-and-impinging-jets/)"
+        mp4: /uploads/videos/free-jet-low-temperature.mp4
+        poster: /uploads/videos/posters/free-jet-low-temperature.jpg
+      - title: "Arc-heated plasma jet"
+        description: "The plasma jet inside the test chamber of the arc-heated hypersonic tunnel, filmed through the viewing window and shown slowed down. [Facilities](/facilities/)"
+        mp4: /uploads/videos/arc-jet-plasma.mp4
+        poster: /uploads/videos/posters/arc-jet-plasma.jpg
+      - title: "Vortex ring near the free surface (LIF), Re = 5000"
+        description: "Laser-induced fluorescence of a vortex ring just below the water surface, rolling up and breaking into smaller structures as it interacts with the surface. [Vortex rings](/research/vortex-rings/)"
+        mp4: /uploads/videos/vortex-ring-surface-re5000.mp4
+        poster: /uploads/videos/posters/vortex-ring-surface-re5000.jpg
+      - title: "Vortex ring near the free surface (LIF), Re = 2500"
+        description: "Laser-induced fluorescence of a slower vortex ring travelling right to left just below the water surface, shown sped up. [Vortex rings](/research/vortex-rings/)"
+        mp4: /uploads/videos/vortex-ring-surface-re2500.mp4
+        poster: /uploads/videos/posters/vortex-ring-surface-re2500.jpg
+      - title: "Vortex ring deep below the surface (PIV)"
+        description: "Time-resolved PIV vorticity and velocity vectors at Re = 5000, 6.5 orifice diameters below the surface: the two cores travel together, symmetric about the ring axis. [Vortex rings](/research/vortex-rings/)"
+        mp4: /uploads/videos/vortex-ring-piv-deep.mp4
+        poster: /uploads/videos/posters/vortex-ring-piv-deep.jpg
+      - title: "Vortex ring near the surface (PIV)"
+        description: "Time-resolved PIV at Re = 5000, one orifice diameter below the surface: the upper core breaks up against the surface while the lower core stays coherent. [Vortex rings](/research/vortex-rings/)"
+        mp4: /uploads/videos/vortex-ring-piv-near-surface.mp4
+        poster: /uploads/videos/posters/vortex-ring-piv-near-surface.jpg
+      - title: "Vortex ring formed at the surface (PIV)"
+        description: "Time-resolved PIV at Re = 5000 with the orifice at the surface: only the lower core stays coherent. Shown at twice normal speed. [Vortex rings](/research/vortex-rings/)"
+        mp4: /uploads/videos/vortex-ring-piv-at-surface.mp4
+        poster: /uploads/videos/posters/vortex-ring-piv-at-surface.jpg
+      - title: "Plate wake: deep versus near the surface"
+        description: "Hydrogen-bubble visualization (left) and 3D vorticity from volumetric particle tracking (right) for an oscillating plate deeply submerged (top) and near the free surface (bottom), shown slowed down. [Plunging plates](/research/plunging-plates/)"
+        mp4: /uploads/videos/plate-surface-comparison.mp4
+        poster: /uploads/videos/posters/plate-surface-comparison.jpg
+      - title: "Plate oscillating near the free surface"
+        description: "Hydrogen-bubble visualization of a flexibly mounted plate 2.5 plate thicknesses below the water surface, where the vortices it sheds interact with the surface. [Plunging plates](/research/plunging-plates/)"
+        mp4: /uploads/videos/plate-bubbles-near-surface.mp4
+        poster: /uploads/videos/posters/plate-bubbles-near-surface.jpg
+      - title: "Deeply submerged oscillating plate"
+        description: "Hydrogen-bubble visualization of a flexibly mounted plate 26 plate thicknesses below the surface. [Plunging plates](/research/plunging-plates/)"
+        mp4: /uploads/videos/plate-bubbles-deep.mp4
+        poster: /uploads/videos/posters/plate-bubbles-deep.jpg
+      - title: "3D vortex structures behind a plate"
+        description: "Vorticity iso-surfaces in the wake of an oscillating plate, from time-resolved volumetric particle tracking. [Plunging plates](/research/plunging-plates/)"
+        mp4: /uploads/videos/plate-3d-vorticity.mp4
+        poster: /uploads/videos/posters/plate-3d-vorticity.jpg
+      - title: "Plunging plate near the free surface"
+        description: "Laser-sheet visualization of a plate plunging just below the water surface as its leading-edge vortex interacts with the surface. [Plunging plates](/research/plunging-plates/)"
+        mp4: /uploads/videos/plunging-plate-surface.mp4
+        poster: /uploads/videos/posters/plunging-plate-surface.jpg
+      - title: "Shock train in a supersonic ejector (CFD)"
+        description: "Numerical schlieren from a CFD simulation, showing the shock cells of the primary jet entering the mixing chamber. [Ejector design](/research/ejector-design/)"
+        mp4: /uploads/videos/ejector-cfd.mp4
+        poster: /uploads/videos/posters/ejector-cfd.jpg
     settings:
       styles:
         audience: general

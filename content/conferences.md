@@ -22,7 +22,7 @@ content_blocks:
 
       - **Frazer Glen**, **Asif Shorforaj Chowdhury** and **Hadi Samsam-Khayani**. "Experimental investigation of swirl-induced oscillations in supersonic jets." APS Division of Fluid Dynamics Meeting, Orlando, FL, November 2026.
       - **Asif Shorforaj Chowdhury** and **Hadi Samsam-Khayani**. "Vortex ring evolution and free-surface response under varying interaction condition." APS Division of Fluid Dynamics Meeting, Orlando, FL, November 2026.
-      - **Hadi Samsam-Khayani**. Invited graduate seminar on free-surface flows and supersonic jets. Department of Mechanical, Industrial and Manufacturing Engineering, University of Toledo, November 6, 2026.
+      - **Hadi Samsam-Khayani**. "Unsteady flow physics from incompressible to supersonic regimes: Experimental insights into vortex and shock dynamics." Invited talk, MIME Graduate Seminar, Department of Mechanical, Industrial and Manufacturing Engineering, University of Toledo, Toledo, OH, November 6, 2026.
       - **Hadi Samsam-Khayani**. "Modal analysis of supersonic jet flow structures via proper orthogonal decomposition under temperature and pressure variations." AIAA SciTech 2026 Forum, Orlando, FL, January 2026. AIAA Paper 2026-2929. [View paper](https://doi.org/10.2514/6.2026-2929)
 
       ## 2025

@@ -70,7 +70,9 @@ content_blocks:
         ### Measurement
 
         - Planar and time-resolved particle image velocimetry (PIV)
+        - Volumetric particle tracking velocimetry (3D-PTV)
         - High-speed schlieren imaging
+        - Hydrogen-bubble visualization
         - Laser-induced fluorescence (LIF)
         - Lifetime-based phosphor thermometry
         - Surface oil-flow visualization

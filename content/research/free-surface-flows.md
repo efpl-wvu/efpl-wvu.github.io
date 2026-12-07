@@ -1,7 +1,7 @@
 ---
 title: "Free-Surface Flows"
 type: guide
-description: "[One-sentence description of this project for search engines.]"
+description: "How a nearby free surface changes the flow and vortex shedding around a stationary flat plate, measured with time-resolved PIV."
 
 # The banner image, title and one-line summary come from data/projects.yml.
 # Keep background_image the same as the image there.
@@ -17,41 +17,44 @@ content_blocks:
   - _bookshop_name: efpl/section/project-story
     slug: free-surface-flows
     aria_label: Project details
-    key_result: "[One sentence with your headline result, e.g. Swirl reduced shock-cell oscillation amplitude by 40%.]"
+    key_result: "Close to the surface, the flow around the plate falls into four regimes, two Coanda-type regimes, regular shedding and reversed flow, set by the angle of attack and the Reynolds number."
     story: |
-      Vortices that reach a free surface shape mixing and transport at the
-      air–water interface and leave signatures that can be seen from above. We
-      study how coherent vortical structures interact with a free surface using
-      PIV, laser-induced fluorescence and Lagrangian coherent structures.
+      Hydrofoils, marine structures and near-surface energy harvesters all work
+      close to the water surface, where the flow around them is no longer
+      symmetric. We study how a free surface changes the flow around a flat plate
+      using time-resolved two-dimensional PIV.
 
-      [Add the main findings from your Journal of Fluid Mechanics paper.]
+      Far from the surface, raising the angle of attack from 0° to 35° strengthens
+      the leading-edge and trailing-edge vortices that the plate sheds. Close to the
+      surface, at a depth of five plate thicknesses, the flow organizes into four
+      regimes that depend on the angle of attack and the Reynolds number (about
+      10³ to 3 × 10⁴): a Coanda-type regime in which a jet-like flow follows the
+      plate, a regular-shedding regime with an asymmetric wake of leading- and
+      trailing-edge vortices, a second Coanda-type regime and a reversed-flow
+      regime.
+
+      This work began during the lab director's doctoral research at the
+      University of Massachusetts with Banafsheh Seyed-Aghazadeh. It leads into the
+      lab's current free-surface experiments, including
+      [vortex rings near a free surface](/research/vortex-rings/).
 
     methods:
       - Time-resolved PIV
-      - LIF
-      - FTLE
-      - Free-surface imaging
-    facilities: "[Facility used, e.g. Supersonic jet facility]"
-    team:
-      - "[Student name], Ph.D. student"
-      - "[Your name], PI"
+      - Particle-streak visualization
+      - Phase averaging
     figures:
-      - image: /uploads/projects/free-surface-flows.jpg
-        alt_text: "[Describe what the figure shows]"
-        caption: "[Figure caption. Reproduced from Author et al. (Year), Journal.]"
-      - image: /uploads/projects/free-surface-flows.jpg
-        alt_text: "[Describe what the figure shows]"
-        caption: "[Figure caption]"
-      - image: /uploads/projects/free-surface-flows.jpg
-        alt_text: "[Describe what the figure shows]"
-        caption: "[Figure caption]"
-    videos:
-      - title: "[Video title]"
-        description: "[One sentence describing what the video shows.]"
-        poster: /uploads/projects/free-surface-flows.jpg
+      - image: /uploads/projects/free-surface-flows-streaks-overview.jpg
+        alt_text: "Long-exposure photograph of glowing tracer-particle streaks around an inclined flat plate just below a rippled water surface"
+        caption: "Long-exposure particle streaks around the inclined plate just below the free surface."
+      - image: /uploads/projects/free-surface-flows-leading-edge.jpg
+        alt_text: "Close-up of the inclined plate with particle streaks curling into a separated region above it"
+        caption: "Close-up of the plate: streaks curl into the separated flow above it."
+      - image: /uploads/projects/free-surface-flows-wake.jpg
+        alt_text: "Particle streaks swirling in the wake behind the trailing edge of the plate"
+        caption: "Particle streaks in the wake behind the trailing edge."
     references:
-      - citation: "**[Authors]**. [Title]. *[Journal]* [volume], [pages] ([year])."
-        url: "[https://doi.org/...]"
+      - citation: "**Hadi Samsam-Khayani** and Banafsheh Seyed-Aghazadeh. \"Free surface proximity effects on flow dynamics around a flat plate.\" *Journal of Fluid Mechanics* 1010, A26 (2025)."
+        url: https://doi.org/10.1017/jfm.2025.270
     settings:
       styles:
         audience: general

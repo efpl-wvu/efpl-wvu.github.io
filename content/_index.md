@@ -27,33 +27,39 @@ topper:
       url: /join/
   slides:
     - image: /uploads/hero/slide-1.jpg
-      alt_text: "[Placeholder: describe image, e.g. High-speed schlieren image of a swirling supersonic jet]"
-      caption: Swirling supersonic jet, high-speed schlieren
-      link_text: View paper
-      link_url: /research/swirling-jets/
+      video: /uploads/videos/arc-jet-plasma.mp4
+      alt_text: "Pink plasma jet glowing inside the round test chamber of the arc-heated hypersonic tunnel"
+      video_description: "Slowed-down video of the pink plasma jet inside the test chamber of the arc-heated hypersonic tunnel"
+      caption: Plasma jet in the arc-heated hypersonic tunnel
+      link_text: See our facilities
+      link_url: /facilities/
     - image: /uploads/hero/slide-2.jpg
-      alt_text: "[Placeholder: describe image]"
-      caption: Vortex pair beneath a free surface, PIV
-      link_text: View paper
-      link_url: /research/free-surface-flows/
+      video: /uploads/videos/plate-bubbles-near-surface.mp4
+      alt_text: "Hydrogen-bubble visualization of a flexibly mounted plate just below a water surface, with a large vortex rolling up in its wake"
+      video_description: "Hydrogen-bubble visualization of an oscillating plate just below a water surface, shedding vortices that interact with the surface"
+      caption: Oscillating plate near a free surface, hydrogen-bubble visualization
+      link_text: View project
+      link_url: /research/plunging-plates/
     - image: /uploads/hero/slide-3.jpg
-      alt_text: "[Placeholder: describe image]"
-      caption: Supersonic jet impinging on a wall, schlieren
-      link_text: View paper
+      alt_text: "Schlieren image of an underexpanded supersonic free jet leaving a nozzle, with a train of shock cells"
+      caption: Underexpanded supersonic free jet, schlieren
+      link_text: View project
       link_url: /research/free-and-impinging-jets/
     - image: /uploads/hero/slide-4.jpg
-      alt_text: "[Placeholder: describe image]"
-      caption: Vortex ring cross-section, laser-induced fluorescence
-      link_text: View paper
+      alt_text: "Dye visualization in a green laser sheet: a vortex ring rolling up just below the water surface"
+      caption: Vortex ring near a free surface, dye visualization
+      link_text: View project
       link_url: /research/vortex-rings/
     - image: /uploads/hero/slide-5.jpg
-      alt_text: "[Placeholder: describe image]"
-      caption: Sweeping jet, phase-averaged flow field
+      alt_text: "Long-exposure particle streaks around an inclined flat plate just beneath a deformed water surface"
+      caption: Flow around a flat plate below a free surface, particle streaks
       link_text: View project
-      link_url: /research/sweeping-jets/
+      link_url: /research/free-surface-flows/
     - image: /uploads/hero/slide-6.jpg
-      alt_text: "[Placeholder: describe image]"
-      caption: Wake of a plunging plate, time-resolved PIV
+      video: /uploads/videos/plunging-plate-surface.mp4
+      alt_text: "Green laser sheet showing tracer particles around a plate tilted just below the water surface"
+      video_description: "Laser-sheet visualization of a plate plunging just below the water surface"
+      caption: Plunging plate near a free surface, laser-sheet visualization
       link_text: View project
       link_url: /research/plunging-plates/
 

@@ -13,8 +13,8 @@
   position: 7
   row: below
   image: /uploads/projects/plunging-plates.jpg
-  alt: "[Describe the image, e.g. PIV vorticity field behind a plunging plate]"
-  summary: Wakes and forces of rigid and flexible plates oscillating in still water.
+  alt: "Hydrogen-bubble visualization of a flexibly mounted flat plate just below a water surface, with a large vortex rolling up in its wake"
+  summary: Flexibly mounted plates that pitch and plunge near a free surface, and the vortices that drive them.
 
 - slug: vortex-rings
   title: Vortex Rings
@@ -22,8 +22,8 @@
   position: 15
   row: above
   image: /uploads/projects/vortex-rings.jpg
-  alt: "[Describe the image]"
-  summary: How vortex rings form, travel and break down, including inclined rings.
+  alt: "Dye visualization in a green laser sheet: a vortex ring rolling up just below the water surface"
+  summary: "How a nearby free surface reshapes a vortex ring: rebound, jetting and loss of coherence."
 
 - slug: free-surface-flows
   title: Free-Surface Flows
@@ -31,8 +31,8 @@
   position: 23
   row: below
   image: /uploads/projects/free-surface-flows.jpg
-  alt: "[Describe the image]"
-  summary: Vortices meeting the air–water interface and the surface signatures they leave.
+  alt: "Long-exposure particle streaks around an inclined flat plate just beneath a deformed water surface"
+  summary: How a nearby free surface changes the flow and vortex shedding around a flat plate.
 
 - slug: sweeping-jets
   title: Sweeping Jets
@@ -40,7 +40,7 @@
   position: 56
   row: above
   image: /uploads/projects/sweeping-jets.jpg
-  alt: "[Describe the image]"
+  alt: "Illustration of a jet sweeping from side to side as it leaves a nozzle"
   summary: Self-oscillating jets that sweep from side to side without moving parts.
 
 - slug: free-and-impinging-jets
@@ -49,7 +49,7 @@
   position: 64
   row: below
   image: /uploads/projects/free-and-impinging-jets.jpg
-  alt: "[Describe the image]"
+  alt: "Schlieren image of an underexpanded supersonic free jet showing its shock cells"
   summary: Shock-cell structure, feedback and instabilities of supersonic jets hitting a wall.
 
 - slug: swirling-jets
@@ -58,7 +58,7 @@
   position: 72
   row: above
   image: /uploads/projects/swirling-jets.jpg
-  alt: "[Describe the image]"
+  alt: "Raw PIV particle image of a seeded supersonic jet leaving a nozzle at the right edge, with shock cells visible in the particle density"
   summary: How swirl selects instability modes and drives shock-cell oscillations.
 
 - slug: jet-plate-interaction
@@ -67,7 +67,7 @@
   position: 81
   row: below
   image: /uploads/projects/jet-plate-interaction.jpg
-  alt: "[Describe the image]"
+  alt: "Illustration of a supersonic jet with shock cells flowing over a flat plate, with a separation bubble on the plate"
   summary: Supersonic jets flowing over a nearby plate, and shock-induced separation.
 
 - slug: ejector-design
@@ -76,5 +76,5 @@
   position: 90
   row: above
   image: /uploads/projects/ejector-design.jpg
-  alt: "[Describe the image]"
+  alt: "Numerical schlieren from a CFD simulation of a supersonic ejector, showing the shock train from the primary nozzle entering the mixing chamber"
   summary: Supersonic ejectors that use a high-speed jet to entrain and pump a secondary flow.

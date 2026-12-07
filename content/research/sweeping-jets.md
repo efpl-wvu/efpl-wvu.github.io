@@ -1,7 +1,7 @@
 ---
 title: "Sweeping Jets"
 type: guide
-description: "[One-sentence description of this project for search engines.]"
+description: "Supersonic fluidic oscillators: jets that sweep from side to side without moving parts."
 
 # The banner image, title and one-line summary come from data/projects.yml.
 # Keep background_image the same as the image there.
@@ -17,39 +17,19 @@ content_blocks:
   - _bookshop_name: efpl/section/project-story
     slug: sweeping-jets
     aria_label: Project details
-    key_result: "[One sentence with your headline result, e.g. Swirl reduced shock-cell oscillation amplitude by 40%.]"
     story: |
-      Sweeping jets (fluidic oscillators) oscillate from side to side on their
-      own, without moving parts, which makes them useful for flow control and
-      mixing.
+      Sweeping jets (fluidic oscillators) oscillate from side to side on their own,
+      without moving parts, which makes them useful for flow control and mixing. We
+      study supersonic fluidic oscillators and how shock–shear-layer interactions
+      set their oscillation.
 
-      [Describe your sweeping-jet work and findings.]
+      Results will appear here once the study is published.
 
     methods:
       - High-speed schlieren
       - PIV
       - Phase averaging
-    facilities: "[Facility used, e.g. Supersonic jet facility]"
-    team:
-      - "[Student name], Ph.D. student"
-      - "[Your name], PI"
-    figures:
-      - image: /uploads/projects/sweeping-jets.jpg
-        alt_text: "[Describe what the figure shows]"
-        caption: "[Figure caption. Reproduced from Author et al. (Year), Journal.]"
-      - image: /uploads/projects/sweeping-jets.jpg
-        alt_text: "[Describe what the figure shows]"
-        caption: "[Figure caption]"
-      - image: /uploads/projects/sweeping-jets.jpg
-        alt_text: "[Describe what the figure shows]"
-        caption: "[Figure caption]"
-    videos:
-      - title: "[Video title]"
-        description: "[One sentence describing what the video shows.]"
-        poster: /uploads/projects/sweeping-jets.jpg
-    references:
-      - citation: "**[Authors]**. [Title]. *[Journal]* [volume], [pages] ([year])."
-        url: "[https://doi.org/...]"
+    facilities: "[Supersonic jet facility](/facilities/)"
     settings:
       styles:
         audience: general
