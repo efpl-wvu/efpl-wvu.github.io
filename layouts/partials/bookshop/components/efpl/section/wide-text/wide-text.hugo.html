@@ -1,0 +1,11 @@
+{{/*
+  EFPL wide text: like WVU's rich-text section, but using most of the page width.
+  (WVU's rich-text nests its own narrow container, so text fills about half the
+  page on wide screens.) Meant for long reference lists such as Publications and
+  Conferences. The common wrapper supplies the page container. Field: text (markdown).
+*/}}
+<div class="row">
+  <div class="col-24 col-xxl-22 mx-auto fs-5 efpl-wide-text">
+    {{ .text | markdownify }}
+  </div>
+</div>

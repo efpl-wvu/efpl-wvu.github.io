@@ -572,3 +572,12 @@ $efpl-shade: rgba(0, 20, 45, 0.9);
 }
 .is-reduced-motion .efpl-hero__slide { transition: none; }
 .is-reduced-motion .efpl-hero__slide.is-active .efpl-hero__media { animation: none; }
+
+// Wide text (Publications, Conferences): wider column, tighter line height
+// than WVU's rich-text so long reference lists stay easy to scan.
+.efpl-wide-text {
+  line-height: 1.65;
+  h2 { margin-top: 0; }
+  h3 { margin-top: 2rem; }
+  li { margin-bottom: .75rem; }
+}

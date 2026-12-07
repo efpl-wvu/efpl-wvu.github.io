@@ -66,7 +66,7 @@ content_blocks:
         include_heading_postscript: true
     use_common_wrapper: true
 
-  - _bookshop_name: design-system/section/rich-text
+  - _bookshop_name: efpl/section/wide-text
     use_common_wrapper: true
     text: |
       ## Journal Articles
@@ -111,7 +111,6 @@ content_blocks:
         color_palette: option-1
       layout:
         padding: py-6 py-xxl-7
-        max_cols: 18
       config:
         name: publication-list
 

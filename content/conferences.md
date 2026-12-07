@@ -15,7 +15,7 @@ topper:
 content_blocks:
   # Newest first, grouped by year. Lab members in **bold**.
   # Link published conference papers with the words "View paper".
-  - _bookshop_name: design-system/section/rich-text
+  - _bookshop_name: efpl/section/wide-text
     use_common_wrapper: true
     text: |
       ## 2026
@@ -93,7 +93,6 @@ content_blocks:
         color_palette: option-1
       layout:
         padding: py-6 py-xxl-7
-        max_cols: 18
       config:
         name: conference-list
 ---
