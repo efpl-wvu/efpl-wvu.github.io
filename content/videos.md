@@ -26,7 +26,7 @@ content_blocks:
         mp4: /uploads/videos/impinging-jet-convergent-nozzle.mp4
         poster: /uploads/videos/posters/impinging-jet-convergent-nozzle.jpg
       - title: "Impinging jets with and without swirl"
-        description: "Schlieren movies of jets from a convergent nozzle striking a wall 3.5 exit diameters away: no swirl at NPR = 4.4, no swirl at NPR = 6.1 and the strongest swirl setting at NPR = 6.1, shown slowed down in false color (warm colors are brighter than the background, blue is darker). [Swirling jets](/research/swirling-jets/)"
+        description: "Schlieren movies of jets from a convergent nozzle striking a wall 3.5 exit diameters away: no swirl at NPR = 4.4, no swirl at NPR = 6.1 and the strongest swirl setting at NPR = 6.1, shown slowed down. [Swirling jets](/research/swirling-jets/)"
         mp4: /uploads/videos/swirl-impinging-comparison.mp4
         poster: /uploads/videos/posters/swirl-impinging-comparison.jpg
       - title: "Swirling supersonic free jets"
