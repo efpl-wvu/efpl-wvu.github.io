@@ -1,11 +1,15 @@
 ---
-title: Videos
+title: Media
 type: guide
 description: Flow visualization videos from the Experimental Flow Physics Lab.
+# The page lives at /media/; the old /videos/ address redirects here.
+url: /media/
+aliases:
+  - /videos/
 
 topper:
   _bookshop_name: design-system/topper/default
-  heading: Videos
+  heading: Media
   subheading: High-speed schlieren, PIV and flow-visualization movies from our experiments.
 
 content_blocks:

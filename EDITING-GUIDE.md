@@ -25,7 +25,7 @@ Every change goes live about 2 minutes after you save it.
 | Team | `content/team.md` |
 | Journal articles | `content/publications.md` |
 | Conferences and talks | `content/conferences.md` |
-| Videos | `content/videos.md` |
+| Media | `content/videos.md` (page address /media/) |
 | Teaching | `content/teaching.md` |
 | News (home page and News page) | `data/news.yml` |
 | Join Us | `content/join.md` |
