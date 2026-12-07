@@ -223,25 +223,4 @@ content_blocks:
         name: support
         include_heading_postscript: true
     use_common_wrapper: true
-
-  - _bookshop_name: design-system/section/cta-banner
-    heading: Interested in a collaboration or test campaign?
-    subheading: >-
-      We are happy to discuss joint experiments with academic, government and
-      industry partners.
-    buttons:
-      - text: Contact Us
-        url: /contact/
-        icon: arrow-right
-    settings:
-      styles:
-        audience: general
-        tone: default
-        color_palette: option-4
-        bg_subtle: true
-      layout:
-        padding: py-6 py-xxl-7
-      config:
-        name: collaborate
-    use_common_wrapper: true
 ---
