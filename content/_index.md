@@ -123,12 +123,12 @@ content_blocks:
     count: 3
     aria_label: News and featured publication
     featured:
-      journal: Journal of Fluid Mechanics
-      title: "[Title of your free-surface paper]"
-      authors: "[Authors, year]"
-      url: "[https://doi.org/...]"
-      image: /uploads/projects/free-surface-flows.jpg
-      alt_text: "[Describe the figure from the paper]"
+      journal: Journal of Visualization, 2026
+      title: "Experimental investigation of vortex-ring interaction with a free surface"
+      authors: "**Asif Shorforaj Chowdhury** and **Hadi Samsam-Khayani**"
+      url: https://doi.org/10.1007/s12650-026-01162-0
+      image: /uploads/publications/jov-2026-vortex-ring.jpg
+      alt_text: "Graphical abstract: vortex rings launched parallel to a water surface and measured with 2D PIV show three behaviors depending on how close they form to the surface: nearly symmetric propagation, rebound and jetting"
     settings:
       styles:
         audience: general

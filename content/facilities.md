@@ -172,6 +172,8 @@ content_blocks:
           shear layers and density gradients at tens of thousands of frames
           per second.
       - title: Laser Doppler Velocimetry
+        image: /uploads/facilities/ldv.png
+        alt_text: "Schematic of the three-component LDV: an argon-ion laser and color splitter with Bragg-cell shift feed two fiber probes on a 3-axis traverse; their green, blue and violet beams cross at a measurement volume in the flow, and scattered light goes to photodetectors, a burst processor and a PC"
         text: >-
           A three-component LDV system with a 5 W Coherent Innova 70C
           argon-ion laser, frequency shifting and burst-correlation processing,

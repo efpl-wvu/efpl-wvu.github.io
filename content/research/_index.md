@@ -69,7 +69,7 @@ content_blocks:
       text: |
         ### Measurement
 
-        - Planar, stereo and time-resolved particle image velocimetry (PIV)
+        - Planar and time-resolved particle image velocimetry (PIV)
         - High-speed schlieren imaging
         - Laser-induced fluorescence (LIF)
         - Lifetime-based phosphor thermometry

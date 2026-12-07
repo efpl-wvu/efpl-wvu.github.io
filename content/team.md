@@ -188,27 +188,22 @@ content_blocks:
     use_common_wrapper: true
 
   # --- Former undergraduate researchers ---
-  # Hidden until names arrive. To show it, remove the "# " at the start of
-  # each line below (keep the two spaces before "- _bookshop_name").
-  # - _bookshop_name: efpl/section/people-cards
-  #   heading: Former Undergraduate Researchers
-  #   people:
-  #     - name: "[Name]"
-  #       role: "[Years in lab]"
-  #       research: "[Project]. Now at [company or graduate program]"
-  #       image:
-  #       email:
-  #       url:
-  #   settings:
-  #     styles:
-  #       audience: general
-  #       tone: default
-  #       color_palette: option-1
-  #       bg_subtle: false
-  #     layout:
-  #       padding: py-6 py-xxl-7
-  #     config:
-  #       name: former-undergraduates
-  #       include_heading_postscript: true
-  #   use_common_wrapper: true
+  # One line per person: name, then the years in the lab in parentheses.
+  - _bookshop_name: design-system/section/rich-text
+    heading: Former Undergraduate Researchers
+    text: |
+      - Jeremie Clark (2025)
+      - Andre Mohler (2025)
+      - Nyle Bajwa
+    settings:
+      styles:
+        audience: general
+        tone: default
+        color_palette: option-1
+      layout:
+        padding: py-6 py-xxl-7
+      config:
+        name: former-undergraduates
+        include_heading_postscript: true
+    use_common_wrapper: true
 ---

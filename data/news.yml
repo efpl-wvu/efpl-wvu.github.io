@@ -4,8 +4,8 @@
 
 - date: 2026-11-24
   title: Vortex ring–free surface paper published
-  text: Our paper on vortex rings interacting with a free surface was published in [journal name].
-  link: "[link to the paper]"
+  text: Our paper on vortex rings interacting with a free surface was published in the Journal of Visualization.
+  link: https://doi.org/10.1007/s12650-026-01162-0
 
 - date: 2026-11-23
   title: Three talks at APS DFD 2026
@@ -18,6 +18,6 @@
 - date: 2026-11-06
   title: Seminar at the University of Toledo
   text: >-
-    [PI name] gave a graduate seminar on free-surface flows and supersonic
+    Hadi Samsam-Khayani gave a graduate seminar on free-surface flows and supersonic
     impinging, sweeping and swirling jets.
   link:
