@@ -89,8 +89,8 @@ content_blocks:
           2 to 12. Converging and converging–diverging nozzles (design Mach
           number about 2.2) mount on a plenum with one axial and four
           tangential inlets that open or close to set the swirl, and plates
-          can be placed near the nozzle exit. Used for free, impinging,
-          swirling and sweeping jets.
+          can be placed near the nozzle exit. Used for free, impinging and
+          swirling jets and jet–plate experiments.
       - title: Arc-Heated Hypersonic Tunnel
         image: /uploads/facilities/arc-tunnel.jpg
         alt_text: "Arc-heated hypersonic tunnel: the cream-colored test chamber with its viewing window (left) and the pink air-plasma jet seen through the window during a run (right)"

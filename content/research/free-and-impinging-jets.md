@@ -68,6 +68,14 @@ content_blocks:
         description: "Schlieren movies of jets from a convergent nozzle striking a wall three exit diameters away at NPR = 3, 7, 9 and 19, shown slowed down."
         mp4: /uploads/videos/impinging-jet-convergent-nozzle.mp4
         poster: /uploads/videos/posters/impinging-jet-convergent-nozzle.jpg
+      - title: "Supersonic jet striking a wall (1)"
+        description: "High-speed schlieren movie of a supersonic jet striking a flat wall close to the nozzle, shown slowed down."
+        mp4: /uploads/videos/impinging-jet-wall-1.mp4
+        poster: /uploads/videos/posters/impinging-jet-wall-1.jpg
+      - title: "Supersonic jet striking a wall (2)"
+        description: "High-speed schlieren movie of a second supersonic jet striking the wall, with its shock cells and the stand-off shock near the wall, shown slowed down."
+        mp4: /uploads/videos/impinging-jet-wall-2.mp4
+        poster: /uploads/videos/posters/impinging-jet-wall-2.jpg
       - title: "Underexpanded free jet, NPR = 20"
         description: "Schlieren movie of a supersonic free jet at room temperature and a nozzle pressure ratio of 20, with its shock cells and turbulent shear layers."
         mp4: /uploads/videos/free-jet-npr20.mp4

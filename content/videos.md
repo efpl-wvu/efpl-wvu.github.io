@@ -29,14 +29,22 @@ content_blocks:
         description: "Schlieren movies of jets from a convergent nozzle striking a wall three exit diameters away at NPR = 3, 7, 9 and 19, shown slowed down. [Free and impinging jets](/research/free-and-impinging-jets/)"
         mp4: /uploads/videos/impinging-jet-convergent-nozzle.mp4
         poster: /uploads/videos/posters/impinging-jet-convergent-nozzle.jpg
-      - title: "Impinging jets with and without swirl"
-        description: "Schlieren movies of jets from a convergent nozzle striking a wall 3.5 exit diameters away: no swirl at NPR = 4.4, no swirl at NPR = 6.1 and the strongest swirl setting at NPR = 6.1, shown slowed down. [Swirling jets](/research/swirling-jets/)"
-        mp4: /uploads/videos/swirl-impinging-comparison.mp4
-        poster: /uploads/videos/posters/swirl-impinging-comparison.jpg
-      - title: "Swirling supersonic free jets"
-        description: "High-speed schlieren movies of supersonic free jets from the swirl plenum under different inlet settings, shown slowed down. [Swirling jets](/research/swirling-jets/)"
+      - title: "Supersonic jet striking a wall (1)"
+        description: "High-speed schlieren movie of a supersonic jet striking a flat wall close to the nozzle, shown slowed down. [Free and impinging jets](/research/free-and-impinging-jets/)"
+        mp4: /uploads/videos/impinging-jet-wall-1.mp4
+        poster: /uploads/videos/posters/impinging-jet-wall-1.jpg
+      - title: "Supersonic jet striking a wall (2)"
+        description: "High-speed schlieren movie of a second supersonic jet striking the wall, with its shock cells and the stand-off shock near the wall, shown slowed down. [Free and impinging jets](/research/free-and-impinging-jets/)"
+        mp4: /uploads/videos/impinging-jet-wall-2.mp4
+        poster: /uploads/videos/posters/impinging-jet-wall-2.jpg
+      - title: "Swirling supersonic free jets (1)"
+        description: "High-speed schlieren movies of swirling supersonic free jets at two inlet settings, shown slowed down. [Swirling jets](/research/swirling-jets/)"
         mp4: /uploads/videos/swirl-free-jets.mp4
         poster: /uploads/videos/posters/swirl-free-jets.jpg
+      - title: "Swirling supersonic free jets (2)"
+        description: "High-speed schlieren movies of swirling supersonic free jets at two more inlet settings, shown slowed down. [Swirling jets](/research/swirling-jets/)"
+        mp4: /uploads/videos/swirl-free-jets-2.mp4
+        poster: /uploads/videos/posters/swirl-free-jets-2.jpg
       - title: "Underexpanded free jet"
         description: "Schlieren movie of a supersonic free jet at room temperature and a nozzle pressure ratio of 20. [Free and impinging jets](/research/free-and-impinging-jets/)"
         mp4: /uploads/videos/free-jet-npr20.mp4
@@ -90,7 +98,7 @@ content_blocks:
         mp4: /uploads/videos/plunging-plate-surface.mp4
         poster: /uploads/videos/posters/plunging-plate-surface.jpg
       - title: "Shock train in a supersonic ejector (CFD)"
-        description: "Numerical schlieren from a CFD simulation, showing the shock cells of the primary jet entering the mixing chamber. [Ejector design](/research/ejector-design/)"
+        description: "Numerical schlieren from a CFD simulation, showing the shock cells of the primary jet entering the mixing chamber. [Supersonic ejector](/research/ejector-design/)"
         mp4: /uploads/videos/ejector-cfd.mp4
         poster: /uploads/videos/posters/ejector-cfd.jpg
     settings:

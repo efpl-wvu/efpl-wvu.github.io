@@ -45,14 +45,14 @@ content_blocks:
         caption: "A second PIV particle image of the jet."
     # Short silent clips in assets/uploads/videos/, with a still image (poster) for each.
     videos:
-      - title: "Swirling free jets"
-        description: "High-speed schlieren movies of supersonic free jets from the swirl plenum under different inlet settings, shown slowed down."
+      - title: "Swirling free jets (1)"
+        description: "High-speed schlieren movies of swirling supersonic free jets at two inlet settings (top and bottom), shown slowed down."
         mp4: /uploads/videos/swirl-free-jets.mp4
         poster: /uploads/videos/posters/swirl-free-jets.jpg
-      - title: "Impinging jet with and without swirl"
-        description: "Schlieren movies of jets from the convergent nozzle striking a wall 3.5 exit diameters away: no swirl at NPR = 4.4 (left), no swirl at NPR = 6.1 (middle) and the strongest swirl setting at NPR = 6.1 (right), shown slowed down."
-        mp4: /uploads/videos/swirl-impinging-comparison.mp4
-        poster: /uploads/videos/posters/swirl-impinging-comparison.jpg
+      - title: "Swirling free jets (2)"
+        description: "High-speed schlieren movies of swirling supersonic free jets at two more inlet settings, shown slowed down."
+        mp4: /uploads/videos/swirl-free-jets-2.mp4
+        poster: /uploads/videos/posters/swirl-free-jets-2.jpg
     references:
       - citation: "**Frazer Glen**, **Asif Shorforaj Chowdhury** and **Hadi Samsam-Khayani**. \"Experimental investigation of swirl-induced oscillations in supersonic jets.\" APS Division of Fluid Dynamics Meeting, Orlando, FL, November 2026."
     settings:

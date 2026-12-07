@@ -1,7 +1,7 @@
 ---
-title: "Ejector Design"
+title: "Supersonic Ejector"
 type: guide
-description: "Design of supersonic ejectors with CFD, the adjoint method and experiments."
+description: "Design of supersonic ejectors with CFD, the adjoint method and low-temperature experiments."
 
 # The banner image, title and one-line summary come from data/projects.yml.
 # Keep background_image the same as the image there.
@@ -42,15 +42,33 @@ content_blocks:
       - Adjoint method
       - Experiments
     figures:
+      - image: /uploads/projects/ejector-design-bog-application.jpg
+        alt_text: "Two diagrams: (a) heat leaking into a cryogenic storage tank produces boil-off gas above the liquid; (b) a pump and evaporator drive the primary flow of a supersonic gas ejector that draws the boil-off gas out of the tank and discharges it to an engine or boiler"
+        caption: "Why ejectors: heat leaking into a cryogenic tank produces boil-off gas (a), which a supersonic ejector can draw off and deliver to an engine or boiler (b). Reproduced from Samsam-Khayani et al., *International Journal of Thermofluids* 20, 100407 (2023), CC BY-NC-ND 4.0."
       - image: /uploads/projects/ejector-design-flow-schematic.jpg
         alt_text: "Schematic of a supersonic ejector: the primary flow leaves a converging–diverging nozzle and forms shock cells, entrains the secondary flow through the effective throat, mixes in the mixing chamber and slows in the diffuser"
-        caption: "Flow features inside a supersonic ejector. Reproduced from Samsam-Khayani et al., *International Journal of Thermofluids* 20, 100407 (2023), under a CC BY-NC-ND 4.0 license."
-      - image: /uploads/projects/ejector-design-cfd-schlieren.jpg
-        alt_text: "Numerical schlieren from a CFD simulation: diamond-shaped shock cells leave the primary nozzle and continue into the mixing chamber of the ejector"
-        caption: "Numerical schlieren from CFD: the shock train of the primary jet entering the mixing chamber."
+        caption: "Flow features inside a supersonic ejector. Reproduced from Samsam-Khayani et al., *International Journal of Thermofluids* 20, 100407 (2023), CC BY-NC-ND 4.0."
+      - image: /uploads/projects/ejector-design-adjoint-flowchart.jpg
+        alt_text: "Flowchart of the adjoint design process: baseline geometry, mesh and CFD, an objective function (maximize the secondary mass flow), adjoint shape sensitivity, then a modified geometry checked by CFD, simplified and refined to the final geometry"
+        caption: "How the adjoint method reshapes the ejector: the shape sensitivity of the secondary mass flow drives each geometry update. From Samsam-Khayani et al., *Applied Thermal Engineering* 200, 117674 (2022)."
+      - image: /uploads/projects/ejector-design-adjoint-geometry.jpg
+        alt_text: "Outline of the baseline ejector (dashed) and the adjoint-modified ejector (solid), with labels giving the ratios of the changed dimensions: nozzle exit position, nozzle divergent section and mixing-chamber inlet"
+        caption: "Baseline (dashed) and adjoint-modified (solid) geometry, with the size of each change. From Samsam-Khayani et al., *Applied Thermal Engineering* 200, 117674 (2022)."
+      - image: /uploads/projects/ejector-design-adjoint-mach.jpg
+        alt_text: "Mach number contours of the baseline ejector (top) and the adjoint-modified ejector (bottom), with insets showing where the zoomed views sit"
+        caption: "Mach number contours of the baseline geometry (top) and the geometry modified by the adjoint method (bottom). From Samsam-Khayani et al., *Applied Thermal Engineering* 200, 117674 (2022)."
+      - image: /uploads/projects/ejector-design-cad.jpg
+        alt_text: "Exploded CAD view of the test ejector — primary nozzle, plate, suction chamber, mixing chamber and diffuser — above a line drawing of the assembled ejector"
+        caption: "The axisymmetric test ejector: primary nozzle, suction chamber, mixing chamber and diffuser. Reproduced from Samsam-Khayani et al., *International Journal of Thermofluids* 20, 100407 (2023), CC BY-NC-ND 4.0."
+      - image: /uploads/projects/ejector-design-test-rig.jpg
+        alt_text: "Schematic of the low-temperature test rig: liquid-nitrogen tanks feed the primary line through an evaporator and the secondary line as boil-off gas, with thermocouples, pressure transmitters, cryogenic flow meters and valves around the supersonic ejector"
+        caption: "Low-temperature test rig: liquid nitrogen supplies the primary flow through an evaporator and the secondary flow as boil-off gas. Reproduced from Samsam-Khayani et al., *International Journal of Thermofluids* 20, 100407 (2023), CC BY-NC-ND 4.0."
+      - image: /uploads/projects/ejector-design-experiment-vs-cfd.jpg
+        alt_text: "Two plots of entrainment ratio comparing numerical results (line) with experimental results (red points with error bars): (a) against nozzle exit position, (b) against the primary-to-secondary pressure ratio; the two agree closely"
+        caption: "Entrainment ratio from experiments (points) and CFD (lines) for the optimized ejector, against nozzle exit position (a) and pressure ratio (b). Reproduced from Samsam-Khayani et al., *International Journal of Thermofluids* 20, 100407 (2023), CC BY-NC-ND 4.0."
     # Short silent clips in assets/uploads/videos/, with a still image (poster) for each.
     videos:
-      - title: "Shock train in an ejector (CFD)"
+      - title: "Shock train in the ejector (CFD)"
         description: "Numerical schlieren from a CFD simulation of a supersonic ejector, showing the shock cells of the primary jet entering the mixing chamber."
         mp4: /uploads/videos/ejector-cfd.mp4
         poster: /uploads/videos/posters/ejector-cfd.jpg

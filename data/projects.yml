@@ -34,15 +34,6 @@
   alt: "Long-exposure particle streaks around an inclined flat plate just beneath a deformed water surface"
   summary: How a nearby free surface changes the flow and vortex shedding around a flat plate.
 
-- slug: sweeping-jets
-  title: Sweeping Jets
-  regime: compressible
-  position: 56
-  row: above
-  image: /uploads/projects/sweeping-jets.jpg
-  alt: "Illustration of a jet sweeping from side to side as it leaves a nozzle"
-  summary: Self-oscillating jets that sweep from side to side without moving parts.
-
 - slug: free-and-impinging-jets
   title: Free and Impinging Jets
   regime: compressible
@@ -71,7 +62,7 @@
   summary: Supersonic jets flowing over a nearby plate, and shock-induced separation.
 
 - slug: ejector-design
-  title: Ejector Design
+  title: Supersonic Ejector
   regime: compressible
   position: 90
   row: above
