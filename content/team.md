@@ -114,7 +114,7 @@ content_blocks:
           its effect on screech with several experimental methods. Undergraduate
           degree in Applied Physics, West Virginia Wesleyan College (2022).
           From Martinsburg, West Virginia.
-        image:
+        image: /uploads/people/garrett-hobson.jpg
         email:
         url: https://www.linkedin.com/in/garrett-hobson-374b08255/
         link_text: LinkedIn
