@@ -12,24 +12,18 @@ content_blocks:
   - _bookshop_name: efpl/section/course-cards
     aria_label: Courses
     courses:
-      - code: MAE 320
-        title: Thermodynamics
-        level: Undergraduate
-        terms: Fall 2026
-        status: taught
-        description: "[One or two sentences describing the course.]"
-      - code: MAE 593
+      - code: MAE 493A / MAE 593A
         title: Fluid–Structure Interaction
-        level: Graduate
+        level: Senior undergraduate and graduate
         terms: Spring 2027
         status: upcoming
-        description: "[One or two sentences describing the course.]"
-      - code: "[Course number]"
-        title: "[Course title, e.g. Gas Dynamics or Rocket Propulsion]"
-        level: "[Undergraduate or Graduate]"
-        terms: "[Semesters]"
+        description: "How moving fluids and flexible or flexibly mounted structures act on each other: flow-induced vibration, vortex-induced vibration, galloping and flutter, with examples from experiments. Textbook: Modarres-Sadeghi, *Introduction to Fluid-Structure Interactions* (Springer, 2021)."
+      - code: MAE 484
+        title: Spacecraft Propulsion
+        level: Undergraduate
+        terms: Fall 2025, Fall 2026
         status: taught
-        description: "[Topics such as the method of characteristics and liquid-propellant rocket engines.]"
+        description: "Rocket and spacecraft propulsion: the rocket equation and staging, nozzle flow, liquid-propellant rocket engines (propellants and power cycles), solid rocket motors, thermochemistry and combustion."
     settings:
       styles:
         audience: general
