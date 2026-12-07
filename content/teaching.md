@@ -17,7 +17,7 @@ content_blocks:
         level: Senior undergraduate and graduate
         terms: Spring 2027
         status: upcoming
-                description: "How moving fluids and flexible or flexibly mounted structures act on each other: flow-induced vibration, vortex-induced vibration, galloping and flutter, with examples from experiments."
+        description: "How moving fluids and flexible or flexibly mounted structures act on each other: flow-induced vibration, vortex-induced vibration, galloping and flutter, with examples from experiments."
       - code: MAE 484
         title: Spacecraft Propulsion
         level: Undergraduate
