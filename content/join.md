@@ -65,7 +65,7 @@ content_blocks:
       text: |
         ### How to contact us
 
-        Email **[your-email]@mail.wvu.edu** with the subject line
+        Email **hadi.samsam@mail.wvu.edu** with the subject line
         **"EFPL prospective student"** and attach:
 
         1. Your CV
@@ -94,7 +94,7 @@ content_blocks:
     subheading: We are happy to talk with prospective students before they apply.
     buttons:
       - text: Email the Lab
-        url: "mailto:[your-email]@mail.wvu.edu"
+        url: "mailto:hadi.samsam@mail.wvu.edu"
         icon: envelope
     settings:
       styles:

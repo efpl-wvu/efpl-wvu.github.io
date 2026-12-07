@@ -70,10 +70,10 @@ footer:
   contact_info_blocks:
     - address_heading: Experimental Flow Physics Lab
       address_lines:
-        - "[Building name and room number]"
+        - "Aerospace Research Facility (ARF)"
         - Morgantown, WV 26506
       phone:
-      email: "[your-email]@mail.wvu.edu"
+      email: "hadi.samsam@mail.wvu.edu"
   footer_blocks:
     - _bookshop_name: design-system/footer/quicklinks
       heading: Quick Links

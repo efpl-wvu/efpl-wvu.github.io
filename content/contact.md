@@ -17,17 +17,14 @@ content_blocks:
       offices_items:
         - heading: Experimental Flow Physics Lab
           lines:
-            - "[Building name], Room [number]"
-            - "[Street address]"
+            - "Aerospace Research Facility (ARF)"
+            - West Virginia University
             - Morgantown, WV 26506
-        - heading: "[Your name]'s office"
-          lines:
-            - "[Building name], Room [number]"
       ctas:
     emails:
       emails_items:
         - heading: Lab Director
-          email: "[your-email]@mail.wvu.edu"
+          email: "hadi.samsam@mail.wvu.edu"
       ctas:
     phones:
       phones_items:
@@ -53,8 +50,7 @@ content_blocks:
       ## Visiting the Lab
 
       Lab visits are by appointment. Please email us a few days ahead, and we
-      will meet you at the building entrance. [Add parking or directions if
-      helpful.]
+      will meet you at the building entrance.
     settings:
       styles:
         audience: general
